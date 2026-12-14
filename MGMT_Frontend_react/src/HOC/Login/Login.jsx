@@ -4,11 +4,17 @@ import { useAuth } from '../../Context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 import apiService from '../../../apiService';
 import { useLoader } from '../../Context/LoaderContext';
+const dmcLogo = "/assets/Images/DMC.png";
 const jcmcLogo = "/assets/Images/JCMC.png";
 import { BsFillBuildingsFill, BsPersonFill, BsLockFill } from 'react-icons/bs';
 import Cookies from '../../utils/cookieUtils';
-
+import { decryptPassword } from "../../utils/encryption";
+import { encryptPassword } from '../../utils/encryption';
+import axios from 'axios';
 // Decode JWT payload locally to avoid duplicate bundle/import side-effects in Vite
+
+console.log(encryptPassword("1670"));
+
 const decodeToken = (token) => {
   try {
     const base64Url = token.split(".")[1];
@@ -25,16 +31,35 @@ const decodeToken = (token) => {
   }
 };
 
+const getNormalizedUlbIdFromSearch = (search) => {
+  const params = new URLSearchParams(search);
+  const raw = params.get("ulbid");
+  if (!raw) return null;
+
+  // URLSearchParams converts '+' to space (' '), so restore '+' for Base64 ciphertexts
+  let normalized = raw.replace(/ /g, "+");
+  if (normalized.includes("%")) {
+    try {
+      normalized = decodeURIComponent(normalized).replace(/ /g, "+");
+    } catch {
+      // Keep normalized if URI decoding fails
+    }
+  }
+  return normalized;
+};
+
 const Login = () => {
   const [error, setError] = useState(null);
   const { setLoading } = useLoader();
+  const [logoUrl, setLogoUrl] = useState("");
+  const [logoLoading, setLogoLoading] = useState(true);
   const navigate = useNavigate();
   const [realPassword, setRealPassword] = useState("");
   const [displayPassword, setDisplayPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
   const [formData, setFormData] = useState({
     in_UserId: "",
     in_password: "",
@@ -58,7 +83,12 @@ const Login = () => {
     }
   }, []);
 
-    useEffect(() => {
+  useEffect(() => {
+    const normalizedUlbId = getNormalizedUlbIdFromSearch(window.location.search);
+    if (normalizedUlbId) {
+      localStorage.setItem("loginUlbId", normalizedUlbId);
+    }
+
     const token = localStorage.getItem("token");
     if (token) {
       const decoded = decodeToken(token);
@@ -155,6 +185,13 @@ const Login = () => {
       });
 
 
+      const normalizedUlbId = getNormalizedUlbIdFromSearch(window.location.search);
+      if (normalizedUlbId) {
+        localStorage.setItem("loginUlbId", normalizedUlbId);
+      } else {
+        localStorage.removeItem("loginUlbId");
+      }
+
       if (data.otpValidate === "Y") {
         console.log("OTP Validated. Redirecting to Dashboard...");
         localStorage.setItem("data", JSON.stringify(data));
@@ -177,6 +214,44 @@ const Login = () => {
     }
   };
 
+  useEffect(() => {
+    const fetchLogo = async () => {
+      setLogoLoading(true);
+      try {
+        const normalizedUlbId = getNormalizedUlbIdFromSearch(window.location.search);
+
+        if (!normalizedUlbId) {
+          setLogoUrl(jcmcLogo);
+          return;
+        }
+
+        const decryptedUlbId = decryptPassword(normalizedUlbId)?.trim();
+
+        if (!decryptedUlbId || !/^\d+$/.test(decryptedUlbId)) {
+          setLogoUrl(jcmcLogo);
+          return;
+        }
+
+        const response = await axios.get(`${API_BASE_URL}/textlogo/${decryptedUlbId}`);
+
+        if (response?.data?.success && response?.data?.data?.ULBLOGO) {
+          const {
+            ULBLOGO
+          } = response.data.data;
+
+          setLogoUrl(ULBLOGO);
+        } else {
+          setLogoUrl(jcmcLogo);
+        }
+      } catch (error) {
+        console.error("Error fetching logo and text:", error);
+        setLogoUrl(jcmcLogo);
+      }
+    };
+
+    fetchLogo();
+  }, []);
+
   return (
 
     <div className='min-h-screen flex items-center justify-center' style={{
@@ -184,14 +259,31 @@ const Login = () => {
     }}>
       <div className="w-[90%] sm:w-[430px] md:p-5">
         <div className="bg-white rounded-[30px] px-[30px] py-10 shadow-[0_20px_40px_rgba(0,0,0,0.18)] animate-fadeUp">
-          <div className="w-[90px] h-[90px] mx-auto  flex items-center justify-center text-white text-[50px] " style={{
-            marginBottom: "20px"
-          }}>
-            <img
-              src={jcmcLogo}
-              alt="JCMC Logo"
-              className="w-[90px] h-[90px] object-contain"
-            />
+          < div className="w-[90px] h-[90px] mx-auto flex items-center justify-center relative" style={{
+              marginBottom: "20px"
+            }}>
+            {logoLoading && (
+              <div
+                className="w-10 h-10 rounded-full border-4 border-[#e5edff] border-t-[#2155CD] animate-spin"
+                aria-label="Loading logo"
+              />
+            )}
+            {logoUrl && (
+              <img
+                src={logoUrl}
+                alt="ULB Logo"
+                onLoad={() => setLogoLoading(false)}
+                onError={() => {
+                  if (logoUrl !== jcmcLogo) {
+                    setLogoUrl(jcmcLogo);
+                  } else {
+                    setLogoLoading(false);
+                  }
+                }}
+                className={`w - [90px] h - [90px] object - contain transition - opacity duration - 200 ${logoLoading ? "opacity-0 absolute pointer-events-none" : "opacity-100"
+                  }`}
+              />
+            )}
           </div>
           <h2 className='text-center mb-1 sm:mb-[55px]' style={{
             fontWeight: 700

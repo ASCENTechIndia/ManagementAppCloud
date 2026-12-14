@@ -91,6 +91,9 @@ export const AuthProvider = ({ children }) => {
   // 🚪 Logout and clear everything
   const logout = () => {
     clearTimeout(inactivityTimer);
+    const loginUlbId = localStorage.getItem("loginUlbId");
+    const redirectUrl = loginUlbId ? `/?ulbid=${loginUlbId}` : "/";
+
     localStorage.removeItem("user");
     localStorage.removeItem("userId");
     localStorage.removeItem("token");
@@ -109,7 +112,7 @@ export const AuthProvider = ({ children }) => {
       }
     }
 
-    window.location.replace("/"); // Redirect to login
+    window.location.replace(redirectUrl); // Redirect to login
   };
 
   return (

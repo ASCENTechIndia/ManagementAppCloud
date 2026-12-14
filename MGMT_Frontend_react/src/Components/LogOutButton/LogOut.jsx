@@ -7,7 +7,7 @@ import Cookies from "js-cookie";
 import { useAuth } from "../../Context/AuthContext";
 
 const LogOut = () => {
-    const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
+  const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
   const navigate = useNavigate();
   const { translate } = useLanguage();
@@ -15,7 +15,11 @@ const LogOut = () => {
   const handleLogout = async () => {
     const userId = user?.userId;
     const ipAddress = "192.168.1.1"; // Fetch IP (if stored in cookies or session)
+    const loginUlbId = localStorage.getItem("loginUlbId");
     localStorage.clear();
+    if (loginUlbId) {
+      localStorage.setItem("loginUlbId", loginUlbId);
+    }
 
     const requestBody = {
       in_UserId: userId,
@@ -44,9 +48,12 @@ const LogOut = () => {
         localStorage.removeItem("deptid", { path: "/" });
         localStorage.removeItem("ulbId", { path: "/" });
         localStorage.clear();
+        if (loginUlbId) {
+          localStorage.setItem("loginUlbId", loginUlbId);
+        }
         // Redirect
         // Redirect to home page
-        navigate("/");
+        navigate(loginUlbId ? `/?ulbid=${loginUlbId}` : "/");
       } else {
         console.error("Logout failed:", response.statusText);
       }

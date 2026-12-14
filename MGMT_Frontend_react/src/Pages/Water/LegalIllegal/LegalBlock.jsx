@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import TableComponent from "../../../Components/TableComponent";
+import Table from "../../../Components/Table/Table";
 import { useAuth } from "../../../Context/AuthContext";
 import { Table as TableIcon, PieChart, BarChart3 } from "lucide-react";
 import PieChartComponent from "../../../Components/PieChart";
@@ -129,18 +129,18 @@ const LegalBlock = () => {
         subtitle="Ward / Zone"
         title={
           <>
-          <span
-            className="cursor-pointer hover:underline"
-            onClick={() => navigate("/WaterActivePrabhag", {
-              state: {
-                wardId,
-                wardName
-              }
-            })}
-          >
-           {`${wardName || ""}`}
-          </span>
-          {`${zoneName ? ` / ${zoneName}` : ""}`}
+            <span
+              className="cursor-pointer hover:underline"
+              onClick={() => navigate("/WaterActivePrabhag", {
+                state: {
+                  wardId,
+                  wardName
+                }
+              })}
+            >
+              {`${wardName || ""}`}
+            </span>
+            {`${zoneName ? ` / ${zoneName}` : ""}`}
           </>
         }
         infoText="All properties"
@@ -196,7 +196,7 @@ const LegalBlock = () => {
       <section className="container mx-auto mt-4 mb-5 px-4" ref={tableRef}>
         <div className="rounded-[24px] bg-white p-4 sm:p-6 shadow-[0_12px_30px_rgba(0,0,0,0.12)]">
           {/* {activeView === "table" && ( */}
-          <TableComponent
+          <Table
             headers={headers}
             data={tableData}
             keyMapping={{

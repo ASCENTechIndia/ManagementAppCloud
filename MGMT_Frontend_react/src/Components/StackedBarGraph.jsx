@@ -49,10 +49,18 @@ const StackedBarGraph = ({ data, title, description, yAxisTitle, seriesConfig })
       text: description || "",
       style: { fontSize: "13px", color: "#666" },
     },
-    xAxis: {
-      categories,
-      labels: { style: { fontSize: "12px" } },
+   xAxis: {
+  categories,
+  labels: {
+    style: {
+      fontSize: "12px",
     },
+    rotation: -45,
+    align: "right",
+    step: 1,
+    autoRotation: false,
+  },
+},
     yAxis: {
       min: 0,
       title: {

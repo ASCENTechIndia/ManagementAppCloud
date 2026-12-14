@@ -97,6 +97,22 @@ import ZonewiseReceiptDetails from './Pages/Accounts/ZonewiseReceiptDetails.jsx'
 import AllZonesDetails from './Pages/Accounts/AllZonesDetails.jsx';
 import "bootstrap/dist/css/bootstrap.min.css";
 import CrmDashBoardOut from './Pages/Complaint/CrmDashboard.jsx';
+import Asset from './Pages/Asset/Asset.jsx';
+import AssetAhwal from './Pages/Asset/AssetAhwal.jsx';
+import Legal from './Pages/Legal/Legal.jsx';
+import LegalAhwal from './Pages/Legal/LegalAhwal.jsx';
+import Inventory from './Pages/Inventory/Inventory.jsx';
+import InventoryAhwal from './Pages/Inventory/InventoryAhwal.jsx';
+import BNA from './Pages/BNA/BNA.jsx';
+import BNAAhwal from './Pages/BNA/BNAAhwal.jsx';
+import AdvertisementAhwal from './Pages/Advertisement/AdvertisementAhwal.jsx';
+import Advertisement from './Pages/Advertisement/Advertisement.jsx';
+import IllegalHoarding from './Pages/Illegal Hoarding/IllegalHoarding.jsx';
+import IllegalHoardingAhwal from './Pages/Illegal Hoarding/IllegalHoardingAhwal.jsx';
+import Mandap from './Pages/Mandap/Mandap.jsx';
+import MandapAhwal from './Pages/Mandap/MandapAhwal.jsx';
+import Works from './Pages/Works/Works.jsx';
+import WorksAhwal from './Pages/Works/WorksAhwal.jsx';
 
 function App() {
   return (
@@ -237,6 +253,38 @@ function App() {
             <Route path="/Department" element={<Department />} />
             <Route path="/ServiceWiseDetails" element={<ServiceWiseDetails />} />
             <Route path="/RtsTrackApplication" element={<RtsTrackApplication />} />
+
+            {/* Asset */}
+            <Route path="/Asset" element={<Asset />} />
+            <Route path="/AssetAhwal" element={<AssetAhwal />} />
+
+            {/* Legal */}
+            <Route path="/Legal" element={<Legal />} />
+            <Route path="/LegalAhwal" element={<LegalAhwal />} />
+
+            {/* Inventory */}
+            <Route path="/Inventory" element={<Inventory />} />
+            <Route path="/InventoryAhwal" element={<InventoryAhwal />} />
+
+            {/* BNA */}
+            <Route path="/BNA" element={<BNA />} />
+            <Route path="/BNAAhwal" element={<BNAAhwal />} />
+
+            {/* Advertisement */}
+            <Route path="/Advertisement" element={<Advertisement />} />
+            <Route path="/AdvertisementAhwal" element={<AdvertisementAhwal />} />
+
+            {/* Illegal Hoarding */}
+            <Route path="/IllegalHoarding" element={<IllegalHoarding />} />
+            <Route path="/IllegalHoardingAhwal" element={<IllegalHoardingAhwal />} />
+
+            {/* Mandap */}
+            <Route path="/Mandap" element={<Mandap />} />
+            <Route path="/MandapAhwal" element={<MandapAhwal />} />
+
+            {/* Works */}
+            <Route path="/Works" element={<Works />} />
+            <Route path="/WorksAhwal" element={<WorksAhwal />} />
 
           </Routes>
         </ProtectedRoute>

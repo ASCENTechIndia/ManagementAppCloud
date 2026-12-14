@@ -18,4 +18,19 @@ export const encryptPassword = (password) => {
   }
 };
 
+export const decryptPassword = (encryptedValue) => {
+  try {
+    const key = CryptoJS.enc.Utf8.parse(EncryptionKey);
+
+    const decrypted = CryptoJS.TripleDES.decrypt(encryptedValue, key, {
+      mode: CryptoJS.mode.ECB,
+      padding: CryptoJS.pad.Pkcs7,
+    });
+
+    return decrypted.toString(CryptoJS.enc.Utf8);
+  } catch (error) {
+    console.error("Decryption error:", error);
+    return null;
+  }
+};
 console.log("Encryption module loaded"); // Debugging

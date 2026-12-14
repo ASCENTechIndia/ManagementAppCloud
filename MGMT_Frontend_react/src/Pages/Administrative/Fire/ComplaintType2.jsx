@@ -99,141 +99,118 @@ const ComplaintType2 = () => {
       };
       const res = await apiService.post("WTgeneric-call", payload);
 
-      if (
+        let jsonData = null;
+
+      if (res?.data?.Success && Array.isArray(res?.data?.data?.jsondata)) {
+        jsonData = res.data.data.jsondata;
+      } else if (
         res?.data?.Success &&
-        res?.data?.data?.jsondata &&
-        Array.isArray(res.data.data.jsondata) &&
-        res.data.data.jsondata.length > 0
+        res?.data?.errorcode === 9999 &&
+          typeof res?.data?.data === "string"
       ) {
-        hideAlert();
-        const rawData = res.data.data.jsondata;
+  const fixedString = res.data.data.replace(/\r?\n/g, "\\n");
+  const parsed = JSON.parse(fixedString);
+  if (Array.isArray(parsed?.jsondata)) {
+    jsonData = parsed.jsondata;
+  }
+}
 
-        const rows = rawData.map((item) => ({
-          appno: item.appno || "",
-          appdate: item.appdate || "",
-          appname: item.appname || "",
-          applications: Number(item.applications) || 0,
-          new: Number(item.new) || 0,
-          renewal: Number(item.renewal) || 0,
-          verifypending: Number(item.verifypending) || 0,
-          authpending: Number(item.authpending) || 0,
-          paymentpending: Number(item.paymentpending) || 0,
-          reject: Number(item.reject) || 0,
-          visitpending: Number(item.visitpending) || 0,
-          newissued: Number(item.newissued) || 0,
-          renewissued: Number(item.renewissued) || 0,
-        }));
+if (jsonData && jsonData.length > 0) {
+  hideAlert();
+    const rows = jsonData.map((item) => ({
+      appno: item.appno || "",
+      appdate: item.insdate || item.appdate || "",
+      appname: item.appname || "",
+      mobile: item.mobile || "",
+      property: item.purpose || item.property || "",
+    }));
 
-        setTableData(rows);
-      } else if (res?.data?.Success && res?.data?.errorcode === 9999 && typeof res.data.data === "string") {
-        const fixedString = res.data.data.replace(/\r?\n/g, "\\n");
-        const parsed = JSON.parse(fixedString);
-
-        const jsonData = parsed.jsondata;
-
-        if (jsonData.length > 0) {
-          hideAlert();
-          const rows = jsonData.map((item) => ({
-            appno: item.appno || "",
-            appdate: item.insdate || "",
-            appname: item.appname || "",
-            mobile: item.mobile || "",
-            property: item.purpose || ""
-          }));
-
-          setTableData(rows);
-        } else {
-          setTableData([]);
-          showAlert("No data found", "error");
-        }
-      }
-
-
-      else {
-        setTableData([]);
-        showAlert("No data found", "error");
-      }
-    } catch (error) {
-      console.error("Error fetching complaint data:", error);
-      setTableData([]);
-      showAlert(error.message || "Failed to fetch data", "error");
-    } finally {
-      setLoading(false);
-    }
+    setTableData(rows);
+  } else {
+    setTableData([]);
+    showAlert("No data found", "error");
+  }
+} catch (error) {
+  console.error("Error fetching complaint data:", error);
+  setTableData([]);
+  showAlert(error.message || "Failed to fetch data", "error");
+} finally {
+  setLoading(false);
+}
   };
 
-  const handleGoBack = () => {
-    navigate("/Fire");
-  };
+const handleGoBack = () => {
+  navigate("/Fire");
+};
 
-  return (
-    <div className="min-h-screen bg-[#eef4ff] font-sans pb-6">
-      <PageHeader
-        title="List of Applications"
-        subtitle="Fire Department"
-        onBack={handleGoBack}
-      />
-      <Alert />
-      <Formik initialValues={initialValues} onSubmit={handleSubmit}>
-        {({ setFieldValue, values, handleSubmit: formikSubmit }) => (
-          <Form onSubmit={formikSubmit}>
-            <FormLayoutCard
-              onSubmit={formikSubmit}
-              actionButtonText="पहा"
-              actionButtonIcon={<Repeat className="w-5 h-5" />}
-            >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <CalendarInput label="दिनांक पासून">
-                  <CalenderComponent
-                    name="from"
-                    selectedDate={values.from}
-                    autoSelectToday={false}
-                    setSelectedDate={(date) => {
-                      setFieldValue("from", date);
-                    }}
-                  />
-                </CalendarInput>
+return (
+  <div className="min-h-screen bg-[#eef4ff] font-sans pb-6">
+    <PageHeader
+      title="List of Applications"
+      subtitle="Fire Department"
+      onBack={handleGoBack}
+    />
+    <Alert />
+    <Formik initialValues={initialValues} onSubmit={handleSubmit}>
+      {({ setFieldValue, values, handleSubmit: formikSubmit }) => (
+        <Form onSubmit={formikSubmit}>
+          <FormLayoutCard
+            onSubmit={formikSubmit}
+            actionButtonText="पहा"
+            actionButtonIcon={<Repeat className="w-5 h-5" />}
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <CalendarInput label="दिनांक पासून">
+                <CalenderComponent
+                  name="from"
+                  selectedDate={values.from}
+                  autoSelectToday={false}
+                  setSelectedDate={(date) => {
+                    setFieldValue("from", date);
+                  }}
+                />
+              </CalendarInput>
 
-                <CalendarInput label="दिनांक पर्यंत">
-                  <CalenderComponent
-                    name="to"
-                    selectedDate={values.to}
-                    autoSelectToday={false}
-                    setSelectedDate={(date) => {
-                      setFieldValue("to", date);
-                    }}
-                  />
-                </CalendarInput>
-              </div>
-            </FormLayoutCard>
-          </Form>
-        )}
-      </Formik>
+              <CalendarInput label="दिनांक पर्यंत">
+                <CalenderComponent
+                  name="to"
+                  selectedDate={values.to}
+                  autoSelectToday={false}
+                  setSelectedDate={(date) => {
+                    setFieldValue("to", date);
+                  }}
+                />
+              </CalendarInput>
+            </div>
+          </FormLayoutCard>
+        </Form>
+      )}
+    </Formik>
 
-      {tableData.length > 0 && (
-        <>
-          {/* <SubHeaderCard
+    {tableData.length > 0 && (
+      <>
+        {/* <SubHeaderCard
             subtitle="Fire Department"
             title="List of Applications"
             infoText={`From ${formatDateDisplay(selectedFrom)} To ${formatDateDisplay(selectedTo)}`}
             className="mt-4"
           /> */}
 
-          <section className="container mx-auto mt-4 mb-5 px-4">
-            <div className="rounded-3xl bg-white p-4 sm:p-6 shadow-[0_12px_30px_rgba(0,0,0,0.12)]">
-              <Table
-                data={tableData}
-                headers={tableHeaders}
-                keyMapping={tableKeyMapping}
-                pagination={true}
-                rowsPerPage={10}
-              />
-            </div>
-          </section>
-        </>
-      )}
-    </div>
-  );
+        <section className="container mx-auto mt-4 mb-5 px-4">
+          <div className="rounded-3xl bg-white p-4 sm:p-6 shadow-[0_12px_30px_rgba(0,0,0,0.12)]">
+            <Table
+              data={tableData}
+              headers={tableHeaders}
+              keyMapping={tableKeyMapping}
+              pagination={true}
+              rowsPerPage={10}
+            />
+          </div>
+        </section>
+      </>
+    )}
+  </div>
+);
 };
 
 export default ComplaintType2;

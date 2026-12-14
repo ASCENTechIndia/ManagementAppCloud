@@ -13,7 +13,10 @@ import {
   BsCassetteFill,
   BsFire,
   BsCurrencyRupee,
-  BsServer
+  BsServer, BsBoxes, BsFillAwardFill, BsBoxSeam,
+  BsBuildingFillCheck,
+  BsMegaphoneFill,
+  BsExclamationTriangleFill,
 } from "react-icons/bs";
 import {
   FaUserCircle,
@@ -23,10 +26,13 @@ import {
   FaChevronRight,
   FaRing,
   FaNotesMedical,
+  FaCampground,
+  FaTools,
 } from "react-icons/fa";
 import "./NewHomeScreenstyles.css";
 import { useAuth } from "../../Context/AuthContext";
 import HeaderUserButton from "../../Components/NewLayout/HeaderUserButton";
+import apiService from "../../../apiService";
 
 // const departments = [
 //   // {
@@ -128,103 +134,178 @@ import HeaderUserButton from "../../Components/NewLayout/HeaderUserButton";
 // ];
 
 const departments = [
-  // {
-  //   name: "मालमत्ता कर विभाग",
-  //   subtitle: "Property Tax",
-  //   icon: BsFillHouseFill,
-  //   border: "border-l-blue-500",
-  //   iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400",
-  //   route: "property_tax",
-  // },
-  // {
-  //   name: "पाणीपट्टी विभाग",
-  //   subtitle: "Water Tax",
-  //   icon: FaTint,
-  //   border: "border-l-emerald-500",
-  //   iconBg: "bg-gradient-to-br from-emerald-500 to-emerald-300",
-  //   route: "water_tax",
-  // },
   {
-    name: "Complaint & Suggestion",
-    subtitle: "तक्रारी व सूचना",
+    name: "मालमत्ता कर विभाग",
+    subtitle: "Property Tax",
+    icon: BsFillHouseFill,
+    border: "border-l-blue-500",
+    iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400",
+    route: "property_tax",
+  },
+  {
+    name: "पाणीपट्टी विभाग",
+    subtitle: "Water Tax",
+    icon: FaTint,
+    border: "border-l-emerald-500",
+    iconBg: "bg-gradient-to-br from-emerald-500 to-emerald-300",
+    route: "water_tax",
+  },
+  {
+    name: "तक्रारी व सूचना",
+    subtitle: "Complaint & Suggestion",
     icon: BsExclamationCircleFill,
     border: "border-l-orange-500",
     iconBg: "bg-gradient-to-br from-red-500 to-amber-400",
     route: "complaints",
   },
   {
-    name: "Marriage Department",
-    subtitle: "विवाह नोंदणी",
+    name: "विवाह नोंदणी",
+    subtitle: "Marriage Department",
     icon: FaRing,
     border: "border-l-pink-500",
     iconBg: "bg-gradient-to-br from-purple-500 to-red-400",
     route: "marriage",
   },
-  // {
-  //   name: "जन्म व मृत्यू नोंदणी",
-  //   subtitle: "Birth & Death Department",
-  //   icon: FaNotesMedical,
-  //   border: "border-l-orange-500",
-  //   iconBg: "bg-gradient-to-br from-orange-500 to-amber-400",
-  //   route: "brithDeath",
-  // },
-  // {
-  //   name: "आवक जावक विभाग",
-  //   subtitle: "Inward Outward Department",
-  //   icon: BsBuildingFill,
-  //   border: "border-l-green-700",
-  //   iconBg: "bg-gradient-to-br from-green-700 to-green-400",
-  //   route: "AvakJavak",
-  // },
   {
-    name: "CFC Department",
-    subtitle: "सी.फ.सी विभाग",
+    name: "जन्म व मृत्यू नोंदणी",
+    subtitle: "Birth & Death Department",
+    icon: FaNotesMedical,
+    border: "border-l-orange-500",
+    iconBg: "bg-gradient-to-br from-orange-500 to-amber-400",
+    route: "brithDeath",
+  },
+  {
+    name: "आवक जावक विभाग",
+    subtitle: "Inward Outward Department",
+    icon: BsBuildingFill,
+    border: "border-l-green-700",
+    iconBg: "bg-gradient-to-br from-green-700 to-green-400",
+    route: "AvakJavak",
+  },
+  {
+    name: "सी.फ.सी विभाग",
+    subtitle: "CFC Department",
     icon: BsCashCoin,
     border: "border-l-purple-700",
     iconBg: "bg-gradient-to-br from-purple-700 to-purple-400",
     route: "cfc",
   },
   {
-    name: "Market Department",
-    subtitle: "मार्केट विभाग",
+    name: "मार्केट विभाग",
+    subtitle: "Market Department",
     icon: BsCashStack,
     border: "border-l-orange-700",
     iconBg: "bg-gradient-to-br from-orange-700 to-red-400",
     route: "market",
   },
   {
-    name: "Estate Department",
-    subtitle: "इस्टेट विभाग",
+    name: "इस्टेट विभाग",
+    subtitle: "Estate Department",
     icon: BsCassetteFill,
     border: "border-l-green-700",
     iconBg: "bg-gradient-to-br from-green-700 to-yellow-400",
     route: "estate",
   },
   {
-    name: "Fire Department",
-    subtitle: "फायर विभाग",
+    name: "फायर विभाग",
+    subtitle: "Fire Department",
     icon: BsFire,
     border: "border-l-orange-700",
     iconBg: "bg-gradient-to-br from-orange-700 to-orange-400",
     route: "Fire",
   },
   {
-    name: "RTS Department",
-    subtitle: "RTS विभाग",
+    name: "RTS विभाग",
+    subtitle: "RTS Department",
     icon: BsServer,
     border: "border-l-purple-700",
     iconBg: "bg-gradient-to-br from-blue-700 to-purple-400",
     route: "rts",
   },
   {
-    name: "Accounts Department",
-    subtitle: "Accounts विभाग",
+    name: "अकाऊंट विभाग",
+    subtitle: "Accounts Department",
     icon: BsCurrencyRupee,
     border: "border-l-purple-700",
     iconBg: "bg-gradient-to-br from-yellow-700 to-purple-400",
     route: "Accounts",
   },
+  {
+    name: "असेट विभाग",
+    subtitle: "Asset Management Department",
+    icon: BsBoxes,
+    border: "border-l-teal-600",
+    iconBg: "bg-gradient-to-br from-teal-600 to-cyan-500",
+    route: "asset"
+  },
+  {
+    name: "लीगल विभाग",
+    subtitle: "Legal Department",
+    icon: BsFillAwardFill,
+    border: "border-l-amber-600",
+    iconBg: "bg-gradient-to-br from-amber-600 to-yellow-400",
+    route: "legal"
+  },
+  {
+    name: "इन्व्हेंटरी विभाग",
+    subtitle: "Inventory Department",
+    icon: BsBoxSeam,
+    border: "border-l-amber-700",
+    iconBg: "bg-gradient-to-br from-amber-700 to-orange-400",
+    route: "inventory"
+  },
+  {
+    name: "BNA विभाग",
+    subtitle: "BNA Department",
+    icon: BsBuildingFillCheck,
+    border: "border-l-indigo-600",
+    iconBg: "bg-gradient-to-br from-indigo-600 to-blue-400",
+    route: "bna"
+  },
+  {
+    name: "जाहिरात विभाग",
+    subtitle: "Advertisement Department",
+    icon: BsMegaphoneFill,
+    border: "border-l-pink-600",
+    iconBg: "bg-gradient-to-br from-pink-600 to-rose-400",
+    route: "advertisement"
+  },
+  {
+    name: "बेकायदेशीर होर्डिंग विभाग",
+    subtitle: "Illegal Hoarding Department",
+    icon: BsExclamationTriangleFill,
+    border: "border-l-red-600",
+    iconBg: "bg-gradient-to-br from-red-600 to-rose-500",
+    route: "IllegalHoarding"
+  },
+  {
+    name: "मंडप विभाग",
+    subtitle: "Mandap Department",
+    icon: FaCampground,
+    border: "border-l-violet-600",
+    iconBg: "bg-gradient-to-br from-violet-600 to-fuchsia-400",
+    route: "mandap"
+  },
+  {
+    name: "Works विभाग",
+    subtitle: "Works Department",
+    icon: FaTools,
+    border: "border-l-cyan-600",
+    iconBg: "bg-gradient-to-br from-cyan-600 to-sky-400",
+    route: "works"
+  },
 ];
+
+const JCMC_ROUTES = new Set([
+  "complaints",
+  "marriage",
+  "cfc",
+  "market",
+  "estate",
+  "Fire",
+  "rts",
+  "Accounts",
+]);
 
 const HomeScreen = () => {
   const navigate = useNavigate();
@@ -232,6 +313,56 @@ const HomeScreen = () => {
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef(null);
   const { user, logout } = useAuth();
+  const ulbId = (() => {
+    if (user?.data?.OrgId) return user.data.OrgId;
+    try {
+      const storedData = JSON.parse(localStorage.getItem("data") || "{}");
+      return storedData?.OrgId || null;
+    } catch {
+      return null;
+    }
+  })();
+  const [ulbCode, setUlbCode] = useState(null);
+  const [ulbCodeLoading, setUlbCodeLoading] = useState(true);
+
+  const getULBCode = async (ulbId) => {
+    setUlbCodeLoading(true);
+    try {
+      const response = await apiService.post("getULBcode", { ulbid: ulbId });
+
+      const rows = response?.data?.data;
+      if (rows?.length > 0) {
+        const code =
+          rows[0].VAR_CORPORATION_CODE ?? rows[0].var_corporation_code ?? null; // e.g. "IMC"
+        setUlbCode(code); // ✅ set it in state
+        return code;
+      }
+
+      setUlbCode(null);
+      return null;
+    } catch (error) {
+      console.error("Error fetching ULB code:", error);
+      setUlbCode(null);
+      return null;
+    } finally {
+      setUlbCodeLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!ulbId) {
+      setUlbCodeLoading(false);
+      return;
+    }
+    if (ulbId) {
+      getULBCode(ulbId);
+    }
+  }, [ulbId]);
+
+  const isJcmc = ulbCode?.trim().toUpperCase() === "JCMC";
+  const visibleDepartments = isJcmc
+    ? departments.filter((dept) => JCMC_ROUTES.has(dept.route))
+    : departments;
 
   const handleLogout = () => {
     logout();
@@ -246,36 +377,52 @@ const HomeScreen = () => {
     }
     // ✅ Otherwise, navigate using React Router (web case)
     else {
-      // if (route === "property_tax") {
-      //   navigate("/propertydashboard"); // 👈 go to Dashboard page
-      // } else if (route === "water_tax") {
-      //   navigate("/waterdashboard");
-      // } else
-       if (route === "complaints") {
-        navigate("/CADDashboard");
-      } else if (route === "marriage") {
-        navigate("/Marriage");
-      } else if (route === "brithDeath") {
-        navigate("/BirthAndDeath");
-      } else if (route === "admin") {
-        navigate("/Administrative");
-      } else if (route === "cfc") {
-        navigate("/CfcDashBoard");
-      } else if (route === "death") {
-        navigate("/Death");
-      } else if (route === "market") {
-        navigate("/market");
-      } else if (route === "estate") {
-        navigate("/Estate");
-      } else if (route === "rts") {
-        navigate("/Rts")
-      } else if (route === "AvakJavak") {
-        navigate("/IncomeOutgoing")
-      } else if (route === "Fire") {
-        navigate("/Fire")
-      } else {
-        navigate(`/${route}`); // fallback if you want dynamic routes
-      }
+      if (route === "property_tax") {
+        navigate("/propertydashboard"); // 👈 go to Dashboard page
+      } else if (route === "water_tax") {
+        navigate("/waterdashboard");
+      } else
+        if (route === "complaints") {
+          navigate("/CADDashboard");
+        } else if (route === "marriage") {
+          navigate("/Marriage");
+        } else if (route === "brithDeath") {
+          navigate("/BirthAndDeath");
+        } else if (route === "admin") {
+          navigate("/Administrative");
+        } else if (route === "cfc") {
+          navigate("/CfcDashBoard");
+        } else if (route === "death") {
+          navigate("/Death");
+        } else if (route === "market") {
+          navigate("/market");
+        } else if (route === "estate") {
+          navigate("/Estate");
+        } else if (route === "rts") {
+          navigate("/Rts")
+        } else if (route === "AvakJavak") {
+          navigate("/IncomeOutgoing")
+        } else if (route === "Fire") {
+          navigate("/Fire")
+        } else if (route === "asset") {
+          navigate("/Asset");
+        } else if (route === "legal") {
+          navigate("/Legal");
+        } else if (route === "inventory") {
+          navigate("/Inventory");
+        } else if (route === "bna") {
+          navigate("/BNA");
+        } else if (route === "advertisement") {
+          navigate("/Advertisement");
+        } else if (route === "illegalhoarding") {
+          navigate("/IllegalHoarding");
+        } else if (route === "mandap") {
+          navigate("/Mandap");
+        } else if (route === "works") {
+          navigate("/Works");
+        } else {
+          navigate(`/${route}`); // fallback if you want dynamic routes
+        }
     }
   };
 
@@ -363,45 +510,55 @@ const HomeScreen = () => {
           </p>
 
           <div className="space-y-3.5 ">
-            {departments.map((dept) => {
-              const Icon = dept.icon;
+            {
+              ulbCodeLoading ? (
+                <div className="flex justify-center py-8">
+                  <div
+                    className="w-8 h-8 rounded-full border-4 border-[#e5edff] border-t-[#2155CD] animate-spin"
+                    aria-label="Loading departments"
+                  />
+                </div>
+              ) : (
+                visibleDepartments.map((dept) => {
+                  const Icon = dept.icon;
 
-              return (
-                <a
-                  key={dept.name}
-                  className={`group flex items-center justify-between rounded-[18px] border-l-[5px] ${dept.border} text-black bg-white px-3 py-3.5 shadow-md transition duration-200 hover:-translate-y-1 tile-section`}
-                  style={{
-                    textDecoration: "none",
-                  }}
-                  onClick={() => onTap(dept.route)}
-                >
-                  <div className="flex items-center">
-                    <div
-                      className={`mr-3 flex h-[52px] w-[52px] items-center justify-center rounded-full text-white ${dept.iconBg}`}
+                  return (
+                    <a
+                      key={dept.name}
+                      className={`group flex items-center justify-between rounded-[18px] border-l-[5px] ${dept.border} text-black bg-white px-3 py-3.5 shadow-md transition duration-200 hover:-translate-y-1 tile-section`}
+                      style={{
+                        textDecoration: "none",
+                      }}
+                      onClick={() => onTap(dept.route)}
                     >
-                      <Icon size={22} />
-                    </div>
+                      <div className="flex items-center">
+                        <div
+                          className={`mr-3 flex h-[52px] w-[52px] items-center justify-center rounded-full text-white ${dept.iconBg}`}
+                        >
+                          <Icon size={22} />
+                        </div>
 
-                    <div>
-                      <h4 className="tile-title">{dept.name}</h4>
-                      <span
-                        className="block text-sm text-gray-500 tile-subtitle"
-                        style={{
-                          fontFamily: "sans-serif",
-                          fontSize: "0.75rem",
-                        }}
-                      >
-                        {dept.subtitle}
-                      </span>
-                    </div>
-                  </div>
+                        <div>
+                          <h4 className="tile-title">{dept.name}</h4>
+                          <span
+                            className="block text-sm text-gray-500 tile-subtitle"
+                            style={{
+                              fontFamily: "sans-serif",
+                              fontSize: "0.75rem",
+                            }}
+                          >
+                            {dept.subtitle}
+                          </span>
+                        </div>
+                      </div>
 
-                  <div className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-indigo-50 text-[#2155CD] transition group-hover:bg-[#2155CD] group-hover:text-white">
-                    <FaChevronRight size={14} />
-                  </div>
-                </a>
-              );
-            })}
+                      <div className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-indigo-50 text-[#2155CD] transition group-hover:bg-[#2155CD] group-hover:text-white">
+                        <FaChevronRight size={14} />
+                      </div>
+                    </a>
+                  );
+                })
+              )}
           </div>
         </section>
       </div>

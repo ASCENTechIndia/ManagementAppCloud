@@ -93,10 +93,12 @@ const DailyTaxCollection = () => {
         }));
         setChartData(bothChartData);
         setBarGraphData(bothChartData);
-        tableRef.current.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
+        setTimeout(() => {
+          tableRef.current?.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+        }, 100);
       } else {
         setTableData([]);
         setBarGraphData([]);
@@ -181,11 +183,11 @@ const DailyTaxCollection = () => {
                       active={activeView === "table"}
                       onClick={() => {
                         setActiveView("table");
-                        tableRef.current.scrollIntoView({
-                          behavior: "smooth",
-                          block: "center"
-                        })
-                      }}
+                          tableRef.current?.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                          })
+                        }}
                       icon={<TableIcon className="w-6 h-6" />}
                       title="Table View"
                     />
@@ -195,11 +197,11 @@ const DailyTaxCollection = () => {
                       active={activeView === "pie"}
                       onClick={() => {
                         setActiveView("pie");
-                        pieRef.current.scrollIntoView({
-                          behavior: "smooth",
-                          block: "center"
-                        })
-                      }}
+                          pieRef.current?.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                          })
+                        }}
                       icon={<PieChart className="w-6 h-6" />}
                       title="Pie Chart View"
                     />
@@ -209,11 +211,11 @@ const DailyTaxCollection = () => {
                       active={activeView === "bar"}
                       onClick={() => {
                         setActiveView("bar");
-                        barRef.current.scrollIntoView({
-                          behavior: "smooth",
-                          block: "center"
-                        })
-                      }}
+                          barRef.current?.scrollIntoView({
+                            behavior: "smooth",
+                            block: "center"
+                          })
+                        }}
                       icon={<BarChart3 className="w-6 h-6" />}
                       title="Bar Chart View"
                     />
