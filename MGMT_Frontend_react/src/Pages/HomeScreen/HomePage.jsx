@@ -17,6 +17,8 @@ import {
   BsBuildingFillCheck,
   BsMegaphoneFill,
   BsExclamationTriangleFill,
+  BsArrowLeft,
+  BsGridFill,
 } from "react-icons/bs";
 import {
   FaUserCircle,
@@ -28,10 +30,12 @@ import {
   FaNotesMedical,
   FaCampground,
   FaTools,
+  FaChartPie,
 } from "react-icons/fa";
 import "./NewHomeScreenstyles.css";
 import { useAuth } from "../../Context/AuthContext";
 import HeaderUserButton from "../../Components/NewLayout/HeaderUserButton";
+import CustomButton from "../../Components/NewLayout/CustomButton";
 import apiService from "../../../apiService";
 
 // const departments = [
@@ -307,10 +311,73 @@ const JCMC_ROUTES = new Set([
   "Accounts",
 ]);
 
+const DASHBOARD_BASE_URL = "https://dmadashboard.nagarkaryavalinew.com/";
+
+const homeTiles = [
+  {
+    name: "Dashboard",
+    subtitle: "DMA Dashboard",
+    icon: FaChartPie,
+    border: "border-l-blue-500",
+    iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400",
+    isDashboardTile: true,
+  },
+  {
+    name: "Department",
+    subtitle: "All Departments & Services",
+    icon: BsGridFill,
+    border: "border-l-indigo-600",
+    iconBg: "bg-gradient-to-br from-indigo-600 to-purple-500",
+    isDepartmentTile: true,
+  },
+];
+
+const ServiceTile = ({ item, onClick }) => {
+  const Icon = item.icon;
+
+  return (
+    <a
+      href={item.href}
+      className={`group flex items-center justify-between rounded-[18px] border-l-[5px] ${item.border} text-black bg-white px-3 py-3.5 shadow-md transition duration-200 hover:-translate-y-1 cursor-pointer tile-section`}
+      style={{
+        textDecoration: "none",
+      }}
+      onClick={onClick}
+    >
+      <div className="flex items-center">
+        <div
+          className={`mr-3 flex h-[52px] w-[52px] items-center justify-center rounded-full text-white ${item.iconBg}`}
+        >
+          <Icon size={22} />
+        </div>
+
+        <div>
+          <h4 className="tile-title">{item.name}</h4>
+          <span
+            className="block text-sm text-gray-500 tile-subtitle"
+            style={{
+              fontFamily: "sans-serif",
+              fontSize: "0.75rem",
+            }}
+          >
+            {item.subtitle}
+          </span>
+        </div>
+      </div>
+
+      <div className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-indigo-50 text-[#2155CD] transition group-hover:bg-[#2155CD] group-hover:text-white">
+        <FaChevronRight size={14} />
+      </div>
+    </a>
+  );
+};
+
 const HomeScreen = () => {
   const navigate = useNavigate();
   // const [menuOpen, setMenuOpen] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
+  const [showDepartments, setShowDepartments] = useState(false);
+  const showDepartmentsRef = useRef(false);
   const dropdownRef = useRef(null);
   const { user, logout } = useAuth();
   const ulbId = (() => {
@@ -358,6 +425,10 @@ const HomeScreen = () => {
       getULBCode(ulbId);
     }
   }, [ulbId]);
+
+  const dashboardUrl = ulbId
+    ? `${DASHBOARD_BASE_URL}?ulbId=${encodeURIComponent(ulbId)}`
+    : DASHBOARD_BASE_URL;
 
   const isJcmc = ulbCode?.trim().toUpperCase() === "JCMC";
   const visibleDepartments = isJcmc
@@ -441,10 +512,17 @@ const HomeScreen = () => {
   }, []);
 
   useEffect(() => {
+    showDepartmentsRef.current = showDepartments;
+  }, [showDepartments]);
+
+  useEffect(() => {
     // Push an initial state to the history stack
     window.history.pushState(null, null, window.location.href);
 
     const handlePopState = (event) => {
+      if (showDepartmentsRef.current) {
+        setShowDepartments(false);
+      }
       // Re-push the state to keep the user on the home page
       window.history.pushState(null, null, window.location.href);
       console.log("Browser back button click prevented on Home Page.");
@@ -481,7 +559,16 @@ const HomeScreen = () => {
             </h2>
           </div>
 
-          <div className="flex gap-[10px]">
+          <div className="flex items-center gap-[10px]">
+            {showDepartments && (
+              <CustomButton
+                variant="icon-glass"
+                onClick={() => setShowDepartments(false)}
+                title="Go back"
+              >
+                <BsArrowLeft color="blue" size={20} />
+              </CustomButton>
+            )}
             <HeaderUserButton logOut={logout} />
           </div>
         </div>
@@ -496,7 +583,7 @@ const HomeScreen = () => {
               fontSize: "1.2rem",
             }}
           >
-            Choose Department
+            {showDepartments ? "Choose Department" : "Choose Option"}
           </h5>
 
           <p
@@ -506,59 +593,44 @@ const HomeScreen = () => {
               marginBottom: "1.2rem",
             }}
           >
-            Select any service to continue
+            {showDepartments
+              ? "Select any service to continue"
+              : "Select any option to continue"}
           </p>
 
           <div className="space-y-3.5 ">
-            {
-              ulbCodeLoading ? (
-                <div className="flex justify-center py-8">
-                  <div
-                    className="w-8 h-8 rounded-full border-4 border-[#e5edff] border-t-[#2155CD] animate-spin"
-                    aria-label="Loading departments"
-                  />
-                </div>
-              ) : (
-                visibleDepartments.map((dept) => {
-                  const Icon = dept.icon;
-
-                  return (
-                    <a
-                      key={dept.name}
-                      className={`group flex items-center justify-between rounded-[18px] border-l-[5px] ${dept.border} text-black bg-white px-3 py-3.5 shadow-md transition duration-200 hover:-translate-y-1 tile-section`}
-                      style={{
-                        textDecoration: "none",
-                      }}
-                      onClick={() => onTap(dept.route)}
-                    >
-                      <div className="flex items-center">
-                        <div
-                          className={`mr-3 flex h-[52px] w-[52px] items-center justify-center rounded-full text-white ${dept.iconBg}`}
-                        >
-                          <Icon size={22} />
-                        </div>
-
-                        <div>
-                          <h4 className="tile-title">{dept.name}</h4>
-                          <span
-                            className="block text-sm text-gray-500 tile-subtitle"
-                            style={{
-                              fontFamily: "sans-serif",
-                              fontSize: "0.75rem",
-                            }}
-                          >
-                            {dept.subtitle}
-                          </span>
-                        </div>
-                      </div>
-
-                      <div className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-indigo-50 text-[#2155CD] transition group-hover:bg-[#2155CD] group-hover:text-white">
-                        <FaChevronRight size={14} />
-                      </div>
-                    </a>
-                  );
-                })
-              )}
+            {!showDepartments ? (
+              homeTiles.map((tile) => (
+                <ServiceTile
+                  key={tile.name}
+                  item={
+                    tile.isDashboardTile
+                      ? { ...tile, href: dashboardUrl }
+                      : tile
+                  }
+                  onClick={
+                    tile.isDepartmentTile
+                      ? () => setShowDepartments(true)
+                      : undefined
+                  }
+                />
+              ))
+            ) : ulbCodeLoading ? (
+              <div className="flex justify-center py-8">
+                <div
+                  className="w-8 h-8 rounded-full border-4 border-[#e5edff] border-t-[#2155CD] animate-spin"
+                  aria-label="Loading departments"
+                />
+              </div>
+            ) : (
+              visibleDepartments.map((dept) => (
+                <ServiceTile
+                  key={dept.name}
+                  item={dept}
+                  onClick={() => onTap(dept.route)}
+                />
+              ))
+            )}
           </div>
         </section>
       </div>
