@@ -31,7 +31,7 @@ const ResidentCommericalBlock = () => {
   const zoneId = location.state?.zoneId || "";
   const wardId = location.state?.wardId || "";
   const wardName = location.state?.wardName || "";
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };
@@ -46,7 +46,7 @@ const ResidentCommericalBlock = () => {
       try {
         setLoading(true);
         const response = await apiService.post("generic-call", {
-          Request1: `MobApp$MIS_ResNonRes$${userid}$${orgId}~${wardId}~${zoneId}`,
+          Request1: `${flag}$MIS_ResNonRes$${userid}$${orgId}~${wardId}~${zoneId}`,
           Request2: "",
           Request3: "",
           Request4: "",

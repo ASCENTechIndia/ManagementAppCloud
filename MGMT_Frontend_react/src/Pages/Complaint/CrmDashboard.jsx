@@ -296,7 +296,7 @@ const CrmDashBoardOut = () => {
   }, []);
 
   const handleGoBack = () => {
-    navigate("/home");
+    navigate("/departments");
   };
 
   return (

@@ -31,7 +31,7 @@ const TaxCollectionWardWiseinBlock = () => {
   const wardId = location.state?.wardId || "";
   const zoneName = location.state?.zoneName || "";
   const zoneId = location.state?.zoneId || "";
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };
@@ -44,7 +44,7 @@ const TaxCollectionWardWiseinBlock = () => {
       try {
         setLoading(true);
         const response = await apiService.post("generic-call", {
-          Request1: `MobApp$PrabhagWise_Collection$${userid}$${orgId}~${wardId}~${zoneId}`,
+          Request1: `${flag}$PrabhagWise_Collection$${userid}$${orgId}~${wardId}~${zoneId}`,
           Request2: "",
           Request3: "",
           Request4: "",

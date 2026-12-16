@@ -30,14 +30,14 @@ const TCDPrabhag = () => {
   const tableRef = useRef(null);
   const pieRef = useRef(null);
   const barRef = useRef(null);
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const handleGoBack = () => navigate("/propertydashboard");
 
   const fetchWards = async () => {
     setLoading(true);
     try {
       const payload = {
-        Request1: `MobApp$PrabhagZonewise_Demand$${userid}$${orgId}~${ward_id}`,
+        Request1: `${flag}$PrabhagZonewise_Demand$${userid}$${orgId}~${ward_id} `,
         Request2: "",
         Request3: "",
         Request4: "",
@@ -123,7 +123,7 @@ const TCDPrabhag = () => {
             >
               All Wards
             </span>{" "}
-            {wardName ? `/ ${wardName}` : ""}
+            {wardName ? `/ ${wardName} ` : ""}
           </span>
         }
         infoText="Yearly Demand (All amounts shown are in lakhs)"

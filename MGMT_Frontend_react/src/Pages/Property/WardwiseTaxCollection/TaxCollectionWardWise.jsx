@@ -26,7 +26,7 @@ const TaxCollectionWardWise = () => {
   const tableRef = useRef(null);
   const pieRef = useRef(null);
   const barRef = useRef(null);
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };
@@ -38,7 +38,7 @@ const TaxCollectionWardWise = () => {
       try {
         setLoading(true);
         const response = await apiService.post("generic-call", {
-          Request1: `MobApp$PrabhagWise_Collection$${userid}$${orgId}`,
+          Request1: `${flag}$PrabhagWise_Collection$${userid}$${orgId}`,
           Request2: "",
           Request3: "",
           Request4: "",

@@ -19,7 +19,7 @@ export default function BNA() {
     const [query, setQuery] = useState("");
 
     const handleGoBack = () => {
-        navigate("/home");
+        navigate("/departments");
     };
 
     const openFeature = (route) => {

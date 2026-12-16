@@ -25,7 +25,7 @@ const DefaulterListProp = () => {
   const orgId = user?.data?.OrgId;
   const userid = user?.userId || "";
   const navigate = useNavigate();
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const [tableData, setTableData] = useState([]);
   const headers = [
     "Name",
@@ -51,7 +51,7 @@ const DefaulterListProp = () => {
       setLoading(true);
 
       const payload = {
-        Request1: `MobApp$Defaulter_List$${userid}$${orgId}~${number}~~${amount}~${demand}~~`,
+        Request1: `${flag}$Defaulter_List$${userid}$${orgId}~${number}~~${amount}~${demand}~~`,
         Request2: "",
         Request3: "",
         Request4: "",
@@ -66,9 +66,9 @@ const DefaulterListProp = () => {
         setTableData(data.data.jsondata);
         setTimeout(() => {
           tableRef.current.scrollIntoView({
-                          behavior: "smooth",
-                          block: "center"
-                        });
+            behavior: "smooth",
+            block: "center"
+          });
         }, 100)
       } else {
         toast("No data found.");

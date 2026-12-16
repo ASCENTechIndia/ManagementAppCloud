@@ -44,7 +44,7 @@ export default function Administrative() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const handleGoBack = () => {
-    navigate("/home");
+    navigate("/departments");
   };
 
   const filteredTiles = tilesData.filter((t) =>

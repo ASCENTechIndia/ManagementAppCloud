@@ -47,7 +47,7 @@ const WardwiseDailyCollection = () => {
     from: new Date(),
     to: new Date(),
   });
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const [activeView, setActiveView] = useState("table");
 
   const handleSubmit = async (values) => {
@@ -58,9 +58,10 @@ const WardwiseDailyCollection = () => {
     try {
       setLoading(true);
       const payload = {
-        Request1: `MobApp$MIS_DailyCollPrabhag$${userId}$${orgId}~${formatDateForAPI(
+        Request1: `${flag}$MIS_DailyCollPrabhag$${userId}$${orgId}~${formatDateForAPI(
           values.from
-        )}~${formatDateForAPI(values.to)}`,
+        )
+          } ~${formatDateForAPI(values.to)} `,
         Request2: "",
         Request3: "",
         Request4: "",

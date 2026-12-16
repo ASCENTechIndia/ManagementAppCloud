@@ -26,7 +26,7 @@ const LegalBlock = () => {
   const [barGraphData, setBarGraphData] = useState([]);
   const location = useLocation();
   const navigate = useNavigate();
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const { wardId, wardName, zoneId, zoneName } = location.state || {};
 
   const handleGoBack = () => {
@@ -40,7 +40,7 @@ const LegalBlock = () => {
       try {
         setLoading(true);
         const payload = {
-          Request1: `MobApp$MIS_legalillgal$${user.userId}$${orgId}~${wardId}~${zoneId}`,
+          Request1: `${flag}$MIS_legalillgal$${user.userId}$${orgId}~${wardId}~${zoneId}`,
           Request2: "",
           Request3: "",
           Request4: "",

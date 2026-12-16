@@ -41,7 +41,7 @@ const TCDWard = () => {
       setLoading(true);
 
       const response = await apiService.post("generic-call", {
-        Request1: `MobApp$PrabhagZonewise_Demand$${userid}$${orgId}~${ward_id}~${zone_id}`,
+        Request1: `${flag}$PrabhagZonewise_Demand$${userid}$${orgId}~${ward_id}~${zone_id}`,
         Request2: "",
         Request3: "",
         Request4: "",

@@ -25,7 +25,7 @@ const DivisionWisePrecentRpt = () => {
   const { user } = useAuth();
   const orgId = user?.data?.OrgId;
   const navigate = useNavigate();
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };
@@ -37,7 +37,7 @@ const DivisionWisePrecentRpt = () => {
       try {
         setLoading(true);
         const payload = {
-          Request1: `MobApp$prabhag_demcollper$${user.userId}$${orgId}~~`,
+          Request1: `${flag}$prabhag_demcollper$${user.userId}$${orgId}~~`,
           Request2: "",
           Request3: "",
           Request4: "",

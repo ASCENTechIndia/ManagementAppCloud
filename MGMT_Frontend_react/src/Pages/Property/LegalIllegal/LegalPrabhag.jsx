@@ -26,7 +26,7 @@ const LegalPrabhag = () => {
   const orgId = user?.data?.OrgId;
   const location = useLocation();
   const navigate = useNavigate();
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const { wardId, wardName } = location.state || {};
 
   const handleGoBack = () => {
@@ -40,7 +40,7 @@ const LegalPrabhag = () => {
       try {
         setLoading(true);
         const payload = {
-          Request1: `MobApp$MIS_legalillgal$${user.userId}$${orgId}~${wardId}~`,
+          Request1: `${flag}$MIS_legalillgal$${user.userId}$${orgId}~${wardId} ~`,
           Request2: "",
           Request3: "",
           Request4: "",
@@ -119,7 +119,7 @@ const LegalPrabhag = () => {
             >
               All Wards
             </span>{" "}
-            {wardName ? `/ ${wardName}` : ""}
+            {wardName ? `/ ${wardName} ` : ""}
           </span>
         }
         infoText="All properties"

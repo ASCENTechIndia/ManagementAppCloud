@@ -25,7 +25,7 @@ const LegalIllegal = () => {
   const { user } = useAuth();
   const orgId = user?.data?.OrgId;
   const navigate = useNavigate();
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };
@@ -37,7 +37,7 @@ const LegalIllegal = () => {
       try {
         setLoading(true);
         const payload = {
-          Request1: `MobApp$MIS_legalillgal$${user.userId}$${orgId}~~`,
+          Request1: `${flag}$MIS_legalillgal$${user.userId}$${orgId}~~`,
           Request2: "",
           Request3: "",
           Request4: "",

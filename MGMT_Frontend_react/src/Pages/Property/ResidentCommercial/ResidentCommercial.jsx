@@ -26,7 +26,7 @@ const ResidentCommerical = () => {
   const [pieChartData, setPieChartData] = useState([]);
   const [barGraphData, setBarGraphData] = useState([]);
   const [activeView, setActiveView] = useState("table");
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };
@@ -42,7 +42,7 @@ const ResidentCommerical = () => {
       try {
         setLoading(true);
         const response = await apiService.post("generic-call", {
-          Request1: `MobApp$MIS_ResNonRes$${userid}$${orgId}`,
+          Request1: `${flag}$MIS_ResNonRes$${userid}$${orgId}`,
           Request2: "",
           Request3: "",
           Request4: "",

@@ -29,7 +29,7 @@ const TaxCollectionbyprabhag = () => {
   const location = useLocation();
   const wardName = location.state?.wardName || "";
   const wardId = location.state?.wardId || "";
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };
@@ -42,7 +42,7 @@ const TaxCollectionbyprabhag = () => {
       try {
         setLoading(true);
         const response = await apiService.post("generic-call", {
-          Request1: `MobApp$PrabhagWise_Collection$${userid}$${orgId}~${wardId}`,
+          Request1: `${flag}$PrabhagWise_Collection$${userid}$${orgId}~${wardId}`,
           Request2: "",
           Request3: "",
           Request4: "",

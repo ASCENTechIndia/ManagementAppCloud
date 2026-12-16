@@ -41,13 +41,13 @@ const TaxCollection = () => {
   const [pieData, setPieData] = useState([]);
   const [barData, setBarData] = useState([]);
   const [activeView, setActiveView] = useState("table");
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const fetchData = async () => {
     try {
       setLoading(true);
 
       const response = await apiService.post("generic-call", {
-        Request1: `MobApp$PrabhagZonewise_Demand$${userid}$${orgId}~~`,
+        Request1: `${flag}$PrabhagZonewise_Demand$${userid}$${orgId}~~`,
         Request2: "",
         Request3: "",
         Request4: "",

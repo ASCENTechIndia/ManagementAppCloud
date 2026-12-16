@@ -19,7 +19,7 @@ export default function Works() {
     const [query, setQuery] = useState("");
 
     const handleGoBack = () => {
-        navigate("/home");
+        navigate("/departments");
     };
 
     const openFeature = (route) => {

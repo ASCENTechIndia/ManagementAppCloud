@@ -22,7 +22,7 @@ const DivisionWisePrctPrabhag = () => {
   const [pieChartData, setPieChartData] = useState([]);
   const [barGraphData, setBarGraphData] = useState([]);
   const { setLoading } = useLoader();
-
+  const flag = import.meta.env.VITE_FLAG || "MobApp";
   const { user } = useAuth();
   const orgId = user?.data?.OrgId;
   const location = useLocation();
@@ -40,7 +40,7 @@ const DivisionWisePrctPrabhag = () => {
       try {
         setLoading(true);
         const payload = {
-          Request1: `MobApp$prabhag_demcollper$${user.userId}$${orgId}~${wardId}~`,
+          Request1: `${flag}$prabhag_demcollper$${user.userId}$${orgId}~${wardId} ~`,
           Request2: "",
           Request3: "",
           Request4: "",
@@ -128,7 +128,7 @@ const DivisionWisePrctPrabhag = () => {
             >
               All Wards
             </span>{" "}
-            {wardName ? `/ ${wardName}` : ""}
+            {wardName ? `/ ${wardName} ` : ""}
           </span>
         }
         infoText="Comparative Information (All amounts shown are in lakhs)"

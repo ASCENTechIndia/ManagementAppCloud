@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import Navbar from "../../HOC/Navbar/Navbar";
 import TopHeader from "../../HOC/TopHeader/TopHeader";
 import {
@@ -316,7 +316,7 @@ const DASHBOARD_BASE_URL = "https://dmadashboard.nagarkaryavalinew.com/";
 const homeTiles = [
   {
     name: "Dashboard",
-    subtitle: "DMA Dashboard",
+    subtitle: "",
     icon: FaChartPie,
     border: "border-l-blue-500",
     iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400",
@@ -374,10 +374,10 @@ const ServiceTile = ({ item, onClick }) => {
 
 const HomeScreen = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const showDepartments = location.pathname.toLowerCase() === "/departments";
   // const [menuOpen, setMenuOpen] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
-  const [showDepartments, setShowDepartments] = useState(false);
-  const showDepartmentsRef = useRef(false);
   const dropdownRef = useRef(null);
   const { user, logout } = useAuth();
   const ulbId = (() => {
@@ -448,7 +448,9 @@ const HomeScreen = () => {
     }
     // ✅ Otherwise, navigate using React Router (web case)
     else {
-      if (route === "property_tax") {
+      if (route.startsWith("http://") || route.startsWith("https://")) {
+        window.location.href = route;
+      } else if (route === "property_tax") {
         navigate("/propertydashboard"); // 👈 go to Dashboard page
       } else if (route === "water_tax") {
         navigate("/waterdashboard");
@@ -512,17 +514,12 @@ const HomeScreen = () => {
   }, []);
 
   useEffect(() => {
-    showDepartmentsRef.current = showDepartments;
-  }, [showDepartments]);
+    if (showDepartments) return;
 
-  useEffect(() => {
     // Push an initial state to the history stack
     window.history.pushState(null, null, window.location.href);
 
     const handlePopState = (event) => {
-      if (showDepartmentsRef.current) {
-        setShowDepartments(false);
-      }
       // Re-push the state to keep the user on the home page
       window.history.pushState(null, null, window.location.href);
       console.log("Browser back button click prevented on Home Page.");
@@ -532,7 +529,7 @@ const HomeScreen = () => {
     return () => {
       window.removeEventListener("popstate", handlePopState);
     };
-  }, []);
+  }, [showDepartments]);
 
   return (
     <div className="min-h-screen bg-[#eef4ff]">
@@ -563,7 +560,7 @@ const HomeScreen = () => {
             {showDepartments && (
               <CustomButton
                 variant="icon-glass"
-                onClick={() => setShowDepartments(false)}
+                onClick={() => navigate("/home")}
                 title="Go back"
               >
                 <BsArrowLeft color="blue" size={20} />
@@ -610,8 +607,11 @@ const HomeScreen = () => {
                   }
                   onClick={
                     tile.isDepartmentTile
-                      ? () => setShowDepartments(true)
-                      : undefined
+                      ? () => navigate("/departments")
+                      : (e) => {
+                        e.preventDefault();
+                        onTap(dashboardUrl);
+                      }
                   }
                 />
               ))
