@@ -26,7 +26,7 @@ const ResidentCommerical = () => {
   const [pieChartData, setPieChartData] = useState([]);
   const [barGraphData, setBarGraphData] = useState([]);
   const [activeView, setActiveView] = useState("table");
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };

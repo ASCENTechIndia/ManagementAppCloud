@@ -44,7 +44,7 @@ const WardWiseTaxbyzoneid = () => {
       try {
         setLoading(true);
         const response = await apiService.post("WTgeneric-call", {
-          Request1: `MobApp$PrabhagWise_Collection$${userid}$${orgId}~${wardId}~${zoneId}`,
+          Request1: `MobApp$Wt_WardWise_Collection$${userid}$${orgId}~${wardId}~${zoneId}`,
           Request2: "",
           Request3: "",
           Request4: "",

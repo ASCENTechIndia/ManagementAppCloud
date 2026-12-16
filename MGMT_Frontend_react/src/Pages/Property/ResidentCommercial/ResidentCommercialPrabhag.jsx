@@ -29,7 +29,7 @@ const ResidentCommericalPrabhag = () => {
   const location = useLocation();
   const wardName = location.state?.wardName || "";
   const wardId = location.state?.wardId || "";
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };

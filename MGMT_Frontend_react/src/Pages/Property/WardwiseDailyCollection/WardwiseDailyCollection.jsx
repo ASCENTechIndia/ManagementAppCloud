@@ -47,7 +47,7 @@ const WardwiseDailyCollection = () => {
     from: new Date(),
     to: new Date(),
   });
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const [activeView, setActiveView] = useState("table");
 
   const handleSubmit = async (values) => {

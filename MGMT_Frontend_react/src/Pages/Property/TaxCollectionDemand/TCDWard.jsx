@@ -31,7 +31,7 @@ const TCDWard = () => {
   const [pieData, setPieData] = useState([]);
   const [barData, setBarData] = useState([]);
   const [seriesConfig, setSeriesConfig] = useState([]);
-
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };

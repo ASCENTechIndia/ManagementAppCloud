@@ -25,7 +25,7 @@ const LegalIllegal = () => {
   const { user } = useAuth();
   const orgId = user?.data?.OrgId;
   const navigate = useNavigate();
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };

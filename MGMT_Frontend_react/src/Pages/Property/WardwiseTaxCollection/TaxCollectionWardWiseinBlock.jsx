@@ -31,7 +31,7 @@ const TaxCollectionWardWiseinBlock = () => {
   const wardId = location.state?.wardId || "";
   const zoneName = location.state?.zoneName || "";
   const zoneId = location.state?.zoneId || "";
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };

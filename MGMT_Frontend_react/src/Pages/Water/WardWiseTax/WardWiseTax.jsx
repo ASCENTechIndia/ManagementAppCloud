@@ -38,7 +38,7 @@ const WardWiseTax = () => {
       try {
         setLoading(true);
         const response = await apiService.post("WTgeneric-call", {
-          Request1: `CollectionCenter$PrabhagWise_WtCollection$${userid}$${orgId}`,
+          Request1: `CollectionCenter$Wt_WardWise_Collection$${userid}$${orgId}`,
           Request2: "a",
           Request3: "a",
           Request4: "a",
@@ -181,6 +181,8 @@ const WardWiseTax = () => {
               Current: "cvalue",
               Total: "tvalue",
             }}
+            pagination={true}
+            rowsPerPage={10}
             customCellRenderer={{
               prabhag: (value, row) => {
                 if (value === "Total") {

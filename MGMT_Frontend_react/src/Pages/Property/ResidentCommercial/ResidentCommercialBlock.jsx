@@ -31,7 +31,7 @@ const ResidentCommericalBlock = () => {
   const zoneId = location.state?.zoneId || "";
   const wardId = location.state?.wardId || "";
   const wardName = location.state?.wardName || "";
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const handleGoBack = () => {
     navigate("/propertydashboard");
   };

@@ -26,7 +26,7 @@ const LegalPrabhag = () => {
   const orgId = user?.data?.OrgId;
   const location = useLocation();
   const navigate = useNavigate();
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const { wardId, wardName } = location.state || {};
 
   const handleGoBack = () => {

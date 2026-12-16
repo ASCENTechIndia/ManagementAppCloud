@@ -47,7 +47,7 @@ const Daindin = () => {
   const [chartData, setChartData] = useState([]);
   const [tableData, setTableData] = useState([]);
   const [barGraphData, setBarGraphData] = useState([]);
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const [ward_Id, setWard_Id] = useState();
   const [initialValues] = useState({
     from: new Date(),
