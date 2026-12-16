@@ -37,7 +37,7 @@ const DaindinDMC = () => {
   const [chartData, setChartData] = useState([]);
   const [tableData, setTableData] = useState([]);
   const [barGraphData, setBarGraphData] = useState([]);
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const [initialValues] = useState({
     from: new Date(),
     to: new Date(),
@@ -116,8 +116,8 @@ const DaindinDMC = () => {
         : "";
     const bodyMessage =
       typeof message === "string" &&
-      message.trim() &&
-      message.trim().toUpperCase() !== "SUCCESS"
+        message.trim() &&
+        message.trim().toUpperCase() !== "SUCCESS"
         ? message.trim()
         : "";
 
