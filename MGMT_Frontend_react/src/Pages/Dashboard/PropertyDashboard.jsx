@@ -134,7 +134,8 @@ export default function PropertyDashboard() {
       title: "Wardwise Tax Demand",
       // hint: "",
       icon: FaMoneyBillAlt,
-      route: "TaxCollectionDemand",
+      route: ulbCode?.trim().toUpperCase() === "DMC"
+          ?"TaxCollectionDemandDMC":"TaxCollectionDemand",
       iconBg: "bg-gradient-to-br from-emerald-500 to-green-400",
     },
     {

@@ -22,25 +22,15 @@ const DaindinDMC = () => {
   const { setLoading } = useLoader();
   const { user } = useAuth();
   const userId = user?.userId;
-  const orgId = user?.data?.OrgId;
   const navigate = useNavigate();
   const [initialView, setInitialView] = useState(false);
-  const [tableHeader, setTableHeader] = useState([
-    "Ward",
-    "Arrears",
-    "Current",
-    "Total",
-  ]);
-  const [tableKeyMapping, setTableKeyMapping] = useState({
+  const tableHeader = ["Ward", "Arrears", "Current", "Total"];
+  const tableKeyMapping = {
     Ward: "ward_name",
     Arrears: "arrears",
     Current: "current",
     Total: "total",
-  });
-  const [formDate, setFormDate] = useState({
-    from: new Date(),
-    to: new Date(),
-  });
+  };
   const tableRef = useRef(null);
   const pieRef = useRef(null);
   const barRef = useRef(null);
@@ -48,16 +38,99 @@ const DaindinDMC = () => {
   const [tableData, setTableData] = useState([]);
   const [barGraphData, setBarGraphData] = useState([]);
   const flag = import.meta.env.VITE_FLAG || "MobApp";
-  const [ward_Id, setWard_Id] = useState();
   const [initialValues] = useState({
     from: new Date(),
     to: new Date(),
   });
 
   const [activeView, setActiveView] = useState("table");
-  const [selectedPath, setSelectedPath] = useState(["All Wards"]);
-  const [currentLevel, setCurrentLevel] = useState(0);
-  const [dataCache, setDataCache] = useState({});
+
+  const parseDmcCollectionResponse = (responseBody) => {
+    const { errorcode, message, data: rawData, raw } = responseBody || {};
+
+    let parsedData = rawData;
+    if (typeof parsedData === "string") {
+      const trimmed = parsedData.trim();
+      if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
+        try {
+          parsedData = JSON.parse(trimmed);
+        } catch {
+          parsedData = trimmed;
+        }
+      } else {
+        parsedData = trimmed;
+      }
+    }
+
+    if (Array.isArray(parsedData?.jsondata)) {
+      return { rows: parsedData.jsondata, errorMsg: null };
+    }
+
+    const hashParts =
+      typeof raw === "string" && raw.includes("#")
+        ? raw.split("#").map((part) => part.trim())
+        : [];
+    const dataString =
+      (typeof parsedData === "string" && parsedData) ||
+      (hashParts.length >= 3 ? hashParts.slice(2).join("#") : "");
+
+    if (dataString && (dataString.includes("~") || dataString.includes("$"))) {
+      const tildeParts = dataString.split("~");
+      const rowsString =
+        tildeParts.length > 1 ? tildeParts.slice(1).join("~") : tildeParts[0];
+      const tokens = rowsString.split("$").filter((token) => token !== "");
+
+      const rows = [];
+      for (let i = 0; i + 3 < tokens.length; i += 4) {
+        const wardToken = tokens[i].trim();
+        const dashIndex = wardToken.indexOf("-");
+        const ward_id =
+          dashIndex !== -1 ? wardToken.slice(0, dashIndex).trim() : wardToken;
+        const ward_name =
+          dashIndex !== -1
+            ? wardToken.slice(dashIndex + 1).trim()
+            : wardToken;
+
+        rows.push({
+          ward_id,
+          ward_name,
+          arrears: Number(tokens[i + 1]) || 0,
+          current: Number(tokens[i + 2]) || 0,
+          total: Number(tokens[i + 3]) || 0,
+        });
+      }
+
+      if (rows.length > 0) {
+        return { rows, errorMsg: null };
+      }
+    }
+
+    const dollarParts =
+      typeof raw === "string" && !raw.includes("#")
+        ? raw.split("$").map((part) => part.trim())
+        : [];
+    const [rawCode, rawMessage] = dollarParts;
+    const hashMessage =
+      hashParts.length >= 2 && hashParts[1].toUpperCase() !== "SUCCESS"
+        ? hashParts[1]
+        : "";
+    const bodyMessage =
+      typeof message === "string" &&
+      message.trim() &&
+      message.trim().toUpperCase() !== "SUCCESS"
+        ? message.trim()
+        : "";
+
+    const errorMsg =
+      rawMessage ||
+      hashMessage ||
+      bodyMessage ||
+      (dollarParts.length === 1 && rawCode ? rawCode : "") ||
+      (errorcode && errorcode !== 9999 ? `Error code: ${errorcode}` : "") ||
+      "No data found";
+
+    return { rows: [], errorMsg };
+  };
 
   const handleSubmit = async (values) => {
     if (!userId) {
@@ -68,7 +141,7 @@ const DaindinDMC = () => {
       setLoading(true);
       setActiveView("table");
       const payload = {
-        Request1: `${flag}$PrabhagZoneWise_Collection$${userId}$${orgId}~~~${formatDateForAPI(
+        Request1: `${flag}$PrabhagZoneWise_Collection$${userId}$~~${formatDateForAPI(
           values.from
         )}~${formatDateForAPI(values.to)}`,
         Request2: "",
@@ -79,31 +152,30 @@ const DaindinDMC = () => {
         Request7: "",
       };
       console.log("mgmt", payload);
-      const res = await apiService.post("generic-call", payload);
-      if (
-        Array.isArray(res?.data?.data?.jsondata) &&
-        res?.data?.data?.jsondata?.length > 0
-      ) {
+      const res = await apiService.post("propDMCgeneric-call", payload);
+      console.log("res", res);
+
+      const { rows, errorMsg } = parseDmcCollectionResponse(res?.data);
+
+      if (rows.length > 0) {
         setInitialView(true);
-        const data = res?.data?.data?.jsondata;
-        setTableData(data);
-        const bothChartData = data.map((data) => ({
-          value: Number(data.total),
-          label: data.ward_name,
+        setTableData(rows);
+        const bothChartData = rows.map((item) => ({
+          value: Number(item.total),
+          label: item.ward_name,
         }));
 
         setChartData(bothChartData);
         setBarGraphData(bothChartData);
-        setDataCache((prev) => ({ ...prev, 0: data }));
-        tableRef.current.scrollIntoView({
+        tableRef.current?.scrollIntoView({
           behavior: "smooth",
-          block: "center"
+          block: "center",
         });
       } else {
         setTableData([]);
         setBarGraphData([]);
         setChartData([]);
-        alert("No data found");
+        alert(errorMsg);
       }
     } catch (error) {
       alert(error.message);
@@ -112,213 +184,7 @@ const DaindinDMC = () => {
     }
   };
 
-  const handleTableClick = async (cellValue, rowIndex, wardId, zoneId) => {
-    if (currentLevel === 0) {
-      if (!userId || !wardId) {
-        alert("UserId or WardId is not set");
-        return;
-      }
-      setWard_Id(wardId);
-      setActiveView("table");
-      const newLevel = 1;
-      const newPath = [...selectedPath.slice(0, newLevel), cellValue];
 
-      setSelectedPath(newPath);
-      setCurrentLevel(newLevel);
-
-      try {
-        setLoading(true);
-        const payload = {
-          Request1: `${flag}$PrabhagZoneWise_Collection$${userId}$${orgId}~${wardId} ~~${formatDateForAPI(
-            formDate.from
-          )
-            } ~${formatDateForAPI(formDate.to)} `,
-          Request2: "",
-          Request3: "",
-          Request4: "",
-          Request5: "",
-          Request6: "",
-          Request7: "",
-        };
-        const res = await apiService.post("generic-call", payload);
-
-        if (
-          Array.isArray(res?.data?.data?.jsondata) &&
-          res?.data?.data?.jsondata?.length > 0
-        ) {
-          const data = res?.data?.data?.jsondata;
-          setTableHeader(["Zone", "Arrears", "Current", "Total"]);
-          setTableKeyMapping({
-            Zone: "zone_name",
-            Arrears: "arrears",
-            Current: "current",
-            Total: "total",
-          });
-          setTableData(data);
-          const bothChartData = data.map((data) => ({
-            value: Number(data.total),
-            label: data.zone_name,
-          }));
-          setChartData(bothChartData);
-          setBarGraphData(bothChartData);
-          setDataCache((prev) => ({ ...prev, [newLevel]: data }));
-          tableRef.current.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          })
-        } else {
-          setTableData([]);
-          setBarGraphData([]);
-          setChartData([]);
-          alert("No data found");
-        }
-      } catch (error) {
-        console.error("Level 1 API error:", error);
-        alert("Error fetching zone data: " + error.message);
-      } finally {
-        setLoading(false);
-      }
-    } else if (currentLevel === 1) {
-      if (!userId || !ward_Id || !zoneId) {
-        alert("UserId or WardId or ZoneId is not set");
-        return;
-      }
-      const newLevel = 2;
-      const newPath = [...selectedPath.slice(0, newLevel), cellValue];
-      setActiveView("table");
-      setSelectedPath(newPath);
-      setCurrentLevel(newLevel);
-
-      try {
-        setLoading(true);
-        const payload = {
-          Request1: `${flag}$PrabhagZoneWise_Collection$${userId}$${orgId} ~${ward_Id} ~${zoneId} ~${formatDateForAPI(
-            formDate.from
-          )
-            } ~${formatDateForAPI(formDate.to)} `,
-          Request2: "",
-          Request3: "",
-          Request4: "",
-          Request5: "",
-          Request6: "",
-          Request7: "",
-        };
-        const res = await apiService.post("generic-call", payload);
-        if (
-          Array.isArray(res?.data?.data?.jsondata) &&
-          res?.data?.data?.jsondata?.length > 0
-        ) {
-          const data = res?.data?.data?.jsondata;
-
-          setTableHeader(["Block", "Arrears", "Current", "Total"]);
-          setTableKeyMapping({
-            Block: "block_name",
-            Arrears: "arrears",
-            Current: "current",
-            Total: "total",
-          });
-          setTableData(data);
-          const bothChartData = data.map((data) => ({
-            value: Number(data.total),
-            label: data.block_name,
-          }));
-          setChartData(bothChartData);
-          setBarGraphData(bothChartData);
-          setDataCache((prev) => ({ ...prev, [newLevel]: data }));
-          tableRef.current.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          })
-        } else {
-          setTableData([]);
-          setBarGraphData([]);
-          setChartData([]);
-          alert("No data found");
-        }
-      } catch (error) {
-        console.error("Level 1 API error:", error);
-        alert("Error fetching zone data: " + error.message);
-      } finally {
-        setLoading(false);
-      }
-    }
-  };
-
-  const handlePathClick = (index) => {
-    if (index < currentLevel) {
-      setSelectedPath(selectedPath.slice(0, index + 1));
-      setCurrentLevel(index);
-      setActiveView("table");
-      if (index === 0) {
-        setTableHeader(["Ward", "Arrears", "Current", "Total"]);
-        setTableKeyMapping({
-          Ward: "ward_name",
-          Arrears: "arrears",
-          Current: "current",
-          Total: "total",
-        });
-      } else if (index === 1) {
-        setTableHeader(["Zone", "Arrears", "Current", "Total"]);
-        setTableKeyMapping({
-          Zone: "zone_name",
-          Arrears: "arrears",
-          Current: "current",
-          Total: "total",
-        });
-      } else if (index === 2) {
-        setTableHeader(["Block", "Arrears", "Current", "Total"]);
-        setTableKeyMapping({
-          Block: "block_name",
-          Arrears: "arrears",
-          Current: "current",
-          Total: "total",
-        });
-      }
-
-      const cachedData = dataCache[index];
-      if (cachedData) {
-        setTableData(cachedData);
-        if (index === 0) {
-          const bothChartData = cachedData.map((data) => ({
-            value: Number(data.total),
-            label: data.ward_name,
-          }));
-          setChartData(bothChartData);
-          setBarGraphData(bothChartData);
-          tableRef.current.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          })
-        } else if (index === 1) {
-          const bothChartData = cachedData.map((data) => ({
-            value: Number(data.total),
-            label: data.zone_name,
-          }));
-          setChartData(bothChartData);
-          setBarGraphData(bothChartData);
-          tableRef.current.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          })
-        } else if (index === 2) {
-          const bothChartData = cachedData.map((data) => ({
-            value: Number(data.total),
-            label: data.block_name,
-          }));
-          setChartData(bothChartData);
-          setBarGraphData(bothChartData);
-          tableRef.current.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-          })
-        }
-      } else {
-        setTableData([]);
-        setBarGraphData([]);
-        setChartData([]);
-      }
-    }
-  };
 
   const handleGoBack = () => {
     navigate("/propertydashboard");
@@ -354,7 +220,6 @@ const DaindinDMC = () => {
                     selectedDate={values.from}
                     autoSelectToday={false}
                     setSelectedDate={(date) => {
-                      setFormDate((prev) => ({ ...prev, from: date }));
                       setFieldValue("from", date);
                     }}
                   />
@@ -366,7 +231,6 @@ const DaindinDMC = () => {
                     selectedDate={values.to}
                     autoSelectToday={false}
                     setSelectedDate={(date) => {
-                      setFormDate((prev) => ({ ...prev, to: date }));
                       setFieldValue("to", date);
                     }}
                   />
@@ -378,33 +242,8 @@ const DaindinDMC = () => {
             {initialView && (
               <>
                 <SubHeaderCard
-                  subtitle={
-                    currentLevel === 0
-                      ? "Ward"
-                      : currentLevel === 1
-                        ? "Zone"
-                        : "Block"
-                  }
-                  title={
-                    <div className="flex items-center space-x-2 flex-wrap">
-                      {selectedPath.map((pathItem, index) => (
-                        <div key={index} className="flex items-center">
-                          {index > 0 && (
-                            <span className="mx-2 text-white/60">/</span>
-                          )}
-                          <span
-                            className={`${index < currentLevel
-                              ? "text-white/80 cursor-pointer hover:underline"
-                              : "text-white font-semibold"
-                              } `}
-                            onClick={() => handlePathClick(index)}
-                          >
-                            {pathItem}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  }
+                  subtitle="Ward"
+                  title={<span className="text-white font-semibold">All Wards</span>}
                   infoText={`${formatDateForAPI(values.from)} - ${formatDateForAPI(
                     values.to
                   )
@@ -475,9 +314,8 @@ const DaindinDMC = () => {
               <TableComponent
                 data={tableData}
                 headers={tableHeader}
-                firstColumnClickable={currentLevel <= 1}
+                firstColumnClickable={false}
                 keyMapping={tableKeyMapping}
-                onCellClick={handleTableClick}
                 pagination={true}
                 rowsPerPage={10}
               />

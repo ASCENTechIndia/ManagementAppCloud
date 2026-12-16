@@ -114,6 +114,9 @@ import MandapAhwal from './Pages/Mandap/MandapAhwal.jsx';
 import Works from './Pages/Works/Works.jsx';
 import WorksAhwal from './Pages/Works/WorksAhwal.jsx';
 import DaindinDMC from './Pages/Property/Daily/DaindinDMC.jsx';
+import TaxCollectionDMC from './Pages/Property/TaxCollectionDemand/TaxCollectionDMC.jsx';
+import TCDPrabhagDMC from './Pages/Property/TaxCollectionDemand/TCDPrabhagDMC.jsx';
+import TCDWardDMC from './Pages/Property/TaxCollectionDemand/TCDWardDMC.jsx';
 
 function App() {
   return (
@@ -146,8 +149,11 @@ function App() {
 
             {/* second tile */}
             <Route path="/TaxCollectionDemand" element={<TaxCollection />} />
+            <Route path="/TaxCollectionDemandDMC" element={<TaxCollectionDMC />} />
             <Route path="/TCDPrabhag" element={<TCDPrabhag />} />
+            <Route path="/TCDPrabhagDMC" element={<TCDPrabhagDMC />}/>
             <Route path="/TCDWard" element={<TCDWard />} />
+            <Route path="/TCDWardDMC" element={<TCDWardDMC/>} />
 
             {/* third tile */}
             <Route path="/TaxCollectionWardWise" element={<TaxCollectionWardWise />} />
