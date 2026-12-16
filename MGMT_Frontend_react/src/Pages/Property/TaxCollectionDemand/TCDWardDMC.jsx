@@ -214,7 +214,7 @@ const TCDWardDMC = () => {
           <span>
             <span
               className="text-white/80 cursor-pointer hover:underline"
-              onClick={() => navigate("/TCDPrabhag", { state: { ward_id, wardName } })}
+              onClick={() => navigate("/TCDPrabhagDMC", { state: { ward_id, wardName } })}
             >
               {wardName}
             </span>

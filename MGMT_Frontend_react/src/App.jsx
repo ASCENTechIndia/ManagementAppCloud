@@ -115,6 +115,10 @@ import DaindinDMC from './Pages/Property/Daily/DaindinDMC.jsx';
 import TaxCollectionDMC from './Pages/Property/TaxCollectionDemand/TaxCollectionDMC.jsx';
 import TCDPrabhagDMC from './Pages/Property/TaxCollectionDemand/TCDPrabhagDMC.jsx';
 import TCDWardDMC from './Pages/Property/TaxCollectionDemand/TCDWardDMC.jsx';
+import DivisionWisePrecentRptDMC from './Pages/Property/DivisionWisePrecentRpt/DivisionWisePrecentRptDMC.jsx';
+import DivisionWisePrctPrabhagDMC from './Pages/Property/DivisionWisePrecentRpt/DivisionWisePrctPrabhagDMC.jsx';
+import DivisionWisePrctBlockDMC from './Pages/Property/DivisionWisePrecentRpt/DivisionWisePrctBlockDMC.jsx';
+import WardwiseDailyCollectionDMC from './Pages/Property/WardwiseDailyCollection/WardwiseDailyCollectionDMC.jsx';
 
 function App() {
   return (
@@ -163,11 +167,15 @@ function App() {
 
             {/* fifth tile */}
             <Route path="/DivisionWisePrecentRpt" element={<DivisionWisePrecentRpt />} />
+            <Route path="/DivisionWisePrecentRptDMC" element={<DivisionWisePrecentRptDMC />} />
             <Route path="/DivisionWisePrctPrabhag" element={<DivisionWisePrctPrabhag />} />
+            <Route path="/DivisionWisePrctPrabhagDMC" element={<DivisionWisePrctPrabhagDMC />} />
             <Route path="/DivisionWisePrctBlock" element={<DivisionWisePrctBlock />} />
+            <Route path="/DivisionWisePrctBlockDMC" element={<DivisionWisePrctBlockDMC />} />
 
             {/* sixth tile */}
             <Route path="/collection_graph" element={<WardwiseDailyCollection />} />
+            <Route path="/collection_graphDMC" element={<WardwiseDailyCollectionDMC />} />
 
             {/* seventh tile */}
             <Route path="/LegalIllegal" element={<LegalIllegal />} />
