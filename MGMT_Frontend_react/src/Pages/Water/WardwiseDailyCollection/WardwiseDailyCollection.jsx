@@ -59,7 +59,7 @@ const WardwiseDailyCollection = () => {
       setLoading(true);
       const payload = {
         Request1:
-          `MobApp$MIS_DailyCollPrabhag$${userId}$1~${formatDateForAPI(values.from)}~${formatDateForAPI(values.to)}`,
+          `MobApp$Wt_MIS_DailyCollward$${userId}$1~${formatDateForAPI(values.from)}~${formatDateForAPI(values.to)}`,
         Request2: "",
         Request3: "",
         Request4: "",
@@ -88,11 +88,11 @@ const WardwiseDailyCollection = () => {
         setBarGraphData(bothChartData);
         setTimeout(() => {
           tableRef.current.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
+            behavior: "smooth",
+            block: "center"
+          });
         }, 100);
-        
+
       } else {
         setTableData([]);
         setBarGraphData([]);

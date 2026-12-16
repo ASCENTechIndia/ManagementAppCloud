@@ -25,7 +25,7 @@ const DefaulterListProp = () => {
   const orgId = user?.data?.OrgId;
   const userid = user?.userId || "";
   const navigate = useNavigate();
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const [tableData, setTableData] = useState([]);
   const headers = [
     "Name",

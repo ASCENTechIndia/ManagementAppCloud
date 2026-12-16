@@ -26,7 +26,7 @@ const LegalBlock = () => {
   const [barGraphData, setBarGraphData] = useState([]);
   const location = useLocation();
   const navigate = useNavigate();
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const { wardId, wardName, zoneId, zoneName } = location.state || {};
 
   const handleGoBack = () => {

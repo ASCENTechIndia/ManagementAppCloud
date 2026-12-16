@@ -22,7 +22,7 @@ const DivisionWisePrctPrabhag = () => {
   const [pieChartData, setPieChartData] = useState([]);
   const [barGraphData, setBarGraphData] = useState([]);
   const { setLoading } = useLoader();
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const { user } = useAuth();
   const orgId = user?.data?.OrgId;
   const location = useLocation();

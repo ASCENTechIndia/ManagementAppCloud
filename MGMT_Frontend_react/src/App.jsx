@@ -11,9 +11,7 @@ import TaxCollectionWardWise from './Pages/Property/WardwiseTaxCollection/TaxCol
 import PropertyDashboard from './Pages/Dashboard/PropertyDashboard';
 import Daindin from './Pages/Property/Daily/Daindin';
 import ResidentCommerical from './Pages/Property/ResidentCommercial/ResidentCommercial';
-import Tax from "./Pages/Property/Tax/Tax";
 import WardwiseDailyCollection from "./Pages/Property/WardwiseDailyCollection/WardwiseDailyCollection";
-import Recovery from "./Pages/Property/Recovery/Recovery";
 import Login from './HOC/Login/Login';
 import LegalIllegal from './Pages/Property/LegalIllegal/LegalIllegal';
 import ResidentCommericalPrabhag from './Pages/Property/ResidentCommercial/ResidentCommercialPrabhag';
