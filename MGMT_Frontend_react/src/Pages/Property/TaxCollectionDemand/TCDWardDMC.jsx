@@ -21,7 +21,7 @@ const TCDWardDMC = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { zone_id, wardName, zoneName, ward_id } = location.state || {};
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
 
   const [activeView, setActiveView] = useState("table");
   const [tableHeader, setTableHeader] = useState(["ब्लॉक", "मागील", "चालू", "एकूण"]);

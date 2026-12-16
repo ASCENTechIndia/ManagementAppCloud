@@ -30,7 +30,7 @@ const TCDPrabhagDMC = () => {
   const tableRef = useRef(null);
   const pieRef = useRef(null);
   const barRef = useRef(null);
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const handleGoBack = () => navigate("/propertydashboard");
 
   const parseDmcZoneDemandResponse = (responseBody, fallbackWardId) => {
