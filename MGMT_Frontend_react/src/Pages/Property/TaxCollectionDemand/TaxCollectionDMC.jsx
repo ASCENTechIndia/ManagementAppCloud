@@ -42,7 +42,7 @@ const TaxCollectionDMC = () => {
   const [pieData, setPieData] = useState([]);
   const [barData, setBarData] = useState([]);
   const [activeView, setActiveView] = useState("table");
-  const flag = import.meta.env.VITE_FLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
   const parseDmcDemandResponse = (responseBody) => {
     const { errorcode, message, data: rawData, raw } = responseBody || {};
 
