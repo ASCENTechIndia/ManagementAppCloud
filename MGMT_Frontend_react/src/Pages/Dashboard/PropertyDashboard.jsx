@@ -18,7 +18,41 @@ import { TbMoneybag } from "react-icons/tb";
 import { PiSealPercentFill } from "react-icons/pi";
 import { BsGraphUp } from "react-icons/bs";
 import DashboardCard from "../../Components/NewDashboardCard";
+import { useAuth } from "../../Context/AuthContext";
 
+const { user } = useAuth();
+const orgId = user?.data?.OrgId;
+const [ulbCode, setUlbCode] = useState(null);
+
+const fetchUlbCode = useCallback(async (ulbId) => {
+  if (!ulbId) {
+    ulbCodeFetchedRef.current = true;
+    setUlbCode(null);
+    return null;
+  }
+
+  try {
+    const response = await apiService.post("getULBcode", { ulbid: ulbId });
+    const rows = response?.data?.data;
+    const code =
+      rows?.length > 0
+        ? (rows[0].VAR_CORPORATION_CODE ?? rows[0].var_corporation_code ?? null)
+        : null;
+    ulbCodeFetchedRef.current = true;
+    setUlbCode(code);
+    return code;
+  } catch (error) {
+    console.error("Error fetching ULB code:", error);
+    ulbCodeFetchedRef.current = true;
+    setUlbCode(null);
+    return null;
+  }
+}, []);
+
+useEffect(() => {
+  ulbCodeFetchedRef.current = false;
+  fetchUlbCode(orgId);
+}, [orgId, fetchUlbCode]);
 // const tilesData = [
 //   {
 //     id: 1,
@@ -77,15 +111,18 @@ import DashboardCard from "../../Components/NewDashboardCard";
 //     route: "ResidentCommerical",
 //   },
 // ];
-
+// console.log("ulbcode", ulbCode);
 const tilesData = [
   {
     id: 1,
     title: "Daily & Weekly Tax Collection",
     // hint: "",MGMT_Frontend_react\public\assets\dailytaxcollection.png
     icon: FaWallet,
-    route: "dailycollection",
-    iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400"
+    route:
+      ulbCode.toUpperCase() === "DMC"
+        ? "dailycollectionDMC"
+        : "dailycollection",
+    iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400",
   },
   {
     id: 2,
@@ -93,7 +130,7 @@ const tilesData = [
     // hint: "",
     icon: FaMoneyBillAlt,
     route: "TaxCollectionDemand",
-    iconBg: "bg-gradient-to-br from-emerald-500 to-green-400"
+    iconBg: "bg-gradient-to-br from-emerald-500 to-green-400",
   },
   {
     id: 3,
@@ -101,7 +138,7 @@ const tilesData = [
     // hint: "New property demand",
     icon: GiMoneyStack,
     route: "TaxCollectionWardWise",
-    iconBg: "bg-gradient-to-br from-purple-500 to-violet-400"
+    iconBg: "bg-gradient-to-br from-purple-500 to-violet-400",
   },
   {
     id: 4,
@@ -109,7 +146,7 @@ const tilesData = [
     // hint: "Recent transactions",
     icon: TbMoneybag,
     route: "DefaulterListProp",
-    iconBg: "bg-gradient-to-br from-orange-500 to-amber-400"
+    iconBg: "bg-gradient-to-br from-orange-500 to-amber-400",
   },
   {
     id: 5,
@@ -117,7 +154,7 @@ const tilesData = [
     // hint: "",
     icon: PiSealPercentFill,
     route: "DivisionWisePrecentRpt",
-    iconBg: "bg-gradient-to-br from-pink-500 to-rose-400"
+    iconBg: "bg-gradient-to-br from-pink-500 to-rose-400",
   },
   {
     id: 6,
@@ -125,7 +162,7 @@ const tilesData = [
     // hint: "",
     icon: BsGraphUp,
     route: "collection_graph",
-    iconBg: "bg-gradient-to-br from-red-500 to-orange-400"
+    iconBg: "bg-gradient-to-br from-red-500 to-orange-400",
   },
   {
     id: 7,
@@ -133,7 +170,7 @@ const tilesData = [
     // hint: "",
     icon: FaUniversity,
     route: "LegalIllegal",
-    iconBg: "bg-gradient-to-br from-indigo-500 to-blue-400"
+    iconBg: "bg-gradient-to-br from-indigo-500 to-blue-400",
   },
   {
     id: 8,
@@ -141,7 +178,7 @@ const tilesData = [
     // hint: "",
     icon: FaHome,
     route: "ResidentCommerical",
-    iconBg: "bg-gradient-to-br from-teal-500 to-cyan-400"
+    iconBg: "bg-gradient-to-br from-teal-500 to-cyan-400",
   },
 ];
 
@@ -153,7 +190,7 @@ export default function PropertyDashboard() {
   };
 
   const filteredTiles = tilesData.filter((t) =>
-    t.title.toLowerCase().includes(query.toLowerCase())
+    t.title.toLowerCase().includes(query.toLowerCase()),
   );
 
   const openFeature = (route) => {
@@ -245,12 +282,9 @@ export default function PropertyDashboard() {
                 iconBg={item.iconBg}
               />
             ))}
-
           </div>
         </section>
       </div>
-
     </div>
-
   );
 }

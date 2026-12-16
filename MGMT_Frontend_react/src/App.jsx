@@ -113,6 +113,7 @@ import Mandap from './Pages/Mandap/Mandap.jsx';
 import MandapAhwal from './Pages/Mandap/MandapAhwal.jsx';
 import Works from './Pages/Works/Works.jsx';
 import WorksAhwal from './Pages/Works/WorksAhwal.jsx';
+import DaindinDMC from './Pages/Property/Daily/DaindinDMC.jsx';
 
 function App() {
   return (
@@ -141,6 +142,7 @@ function App() {
             {/* first tile */}
             {/* first tile */}
             <Route path="/dailycollection" element={<Daindin />} />
+             <Route path="/dailycollectionDMC" element={<DaindinDMC />} />
 
             {/* second tile */}
             <Route path="/TaxCollectionDemand" element={<TaxCollection />} />
