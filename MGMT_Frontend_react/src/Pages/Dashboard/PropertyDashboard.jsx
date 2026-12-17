@@ -135,7 +135,7 @@ export default function PropertyDashboard() {
       // hint: "",
       icon: FaMoneyBillAlt,
       route: ulbCode?.trim().toUpperCase() === "DMC"
-          ?"TaxCollectionDemandDMC":"TaxCollectionDemand",
+        ? "TaxCollectionDemandDMC" : "TaxCollectionDemand",
       iconBg: "bg-gradient-to-br from-emerald-500 to-green-400",
     },
     {
@@ -143,7 +143,8 @@ export default function PropertyDashboard() {
       title: "Wardwise Tax Collection",
       // hint: "New property demand",
       icon: GiMoneyStack,
-      route: "TaxCollectionWardWise",
+      route: ulbCode?.trim().toUpperCase() === "DMC"
+        ? "TaxCollectionWardWiseDMC" : "TaxCollectionWardWise",
       iconBg: "bg-gradient-to-br from-purple-500 to-violet-400",
     },
     {
@@ -175,7 +176,8 @@ export default function PropertyDashboard() {
       title: "Legal / Illegal",
       // hint: "",
       icon: FaUniversity,
-      route: "LegalIllegal",
+      route: ulbCode?.trim().toUpperCase() === "DMC"
+        ? "LegalIllegalDMC" : "LegalIllegal",
       iconBg: "bg-gradient-to-br from-indigo-500 to-blue-400",
     },
     {

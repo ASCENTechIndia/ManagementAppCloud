@@ -41,7 +41,7 @@ const SingleRecoveryPrabhag = () => {
       try {
         setLoading(true);
         const payload = {
-          Request1: `CollectionCenter$prabhag_demcollper$${user.userId}$${orgId}~${wardId}~`,
+          Request1: `CollectionCenter$Wt_Ward_demcollper$${user.userId}$${orgId}~${wardId}~`,
           Request2: "a",
           Request3: "a",
           Request4: "a",
@@ -55,10 +55,12 @@ const SingleRecoveryPrabhag = () => {
 
         const numericData = jsonData.map((item) => ({
           ...item,
-          demand: parseFloat(item.demand) || 0,
-          totcol: parseFloat(item.totcol) || 0,
-          outstd: parseFloat(item.outstd) || 0,
-          colper: parseFloat(item.colper) || 0,
+          zone_id: item.zone_id ?? item.zoneid,
+          zone_name: (item.zone_name ?? item.zonenm ?? "").toString().trim(),
+          demand: parseFloat(item.dmd ?? item.demand) || 0,
+          totcol: parseFloat(item.coll ?? item.totcol) || 0,
+          outstd: parseFloat(item.outst ?? item.outstd) || 0,
+          colper: parseFloat(item.Per ?? item.per ?? item.colper) || 0,
         }));
 
         const totalRow = numericData.reduce(
@@ -193,6 +195,8 @@ const SingleRecoveryPrabhag = () => {
               Arrears: "outstd",
               Percentage: "colper",
             }}
+            pagination={true}
+            rowsPerPage={10}
             customCellRenderer={{
               zone_name: (value, row) => (
                 <span
@@ -203,6 +207,7 @@ const SingleRecoveryPrabhag = () => {
                       row.zone_name !== "एकूण" ? "underline" : "none",
                   }}
                   onClick={() =>
+                    row.zone_name !== "एकूण" &&
                     navigate("/SingleRecoveryBlock", { state: { wardId: wardId, wardName: wardName, zoneId: row.zone_id, zoneName: row.zone_name } })
                   }
                 >

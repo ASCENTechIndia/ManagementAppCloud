@@ -3,7 +3,7 @@ import CryptoJS from 'crypto-js';
 
 const API_SECRET = 'your-secret-key'; // Must match backend
 // const BASE_API_URL = 'http://localhost:5001';
-const BASE_API_URL = 'https://mgmtapi.nagarkaryavalinewuat.com/';
+const BASE_API_URL = 'https://mgmtapi.nagarkaryavalinew.com/';
 
 const encryptParams = (params) => {
   const jsonString = JSON.stringify(params);
@@ -31,18 +31,59 @@ const decryptResponse = (payload) => {
 };
 
 
+const inFlightDmcRequests = new Map();
+let dmcRequestQueue = Promise.resolve();
+
+const isTransientDmcServiceError = (json) => {
+  const text = `${json?.raw ?? ""} ${json?.data ?? ""} ${json?.message ?? ""}`;
+  return /unable to proceed in service application/i.test(text);
+};
+
+const postJson = async (endpoint, data) => {
+  const response = await fetch(`${BASE_API_URL}/${endpoint}`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
+  });
+
+  const json = await response.json();
+  return { data: json };
+};
+
+const postPropDmcSerialized = (endpoint, data) => {
+  const payloadKey = JSON.stringify(data);
+  if (inFlightDmcRequests.has(payloadKey)) {
+    return inFlightDmcRequests.get(payloadKey);
+  }
+
+  const run = async () => {
+    let result = await postJson(endpoint, data);
+    if (isTransientDmcServiceError(result.data)) {
+      await new Promise((resolve) => setTimeout(resolve, 250));
+      result = await postJson(endpoint, data);
+    }
+    return result;
+  };
+
+  const queuedPromise = dmcRequestQueue.then(run, run);
+  dmcRequestQueue = queuedPromise.catch(() => { });
+  inFlightDmcRequests.set(payloadKey, queuedPromise);
+
+  return queuedPromise.finally(() => {
+    if (inFlightDmcRequests.get(payloadKey) === queuedPromise) {
+      inFlightDmcRequests.delete(payloadKey);
+    }
+  });
+};
+
 const apiService = {
   post: async (endpoint, data) => {
-    const response = await fetch(`${BASE_API_URL}/${endpoint}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(data),
-    });
-
-    const json = await response.json();
-    return { data: json };
+    if (endpoint === "propDMCgeneric-call") {
+      return postPropDmcSerialized(endpoint, data);
+    }
+    return postJson(endpoint, data);
   },
 
   get: async (endpoint, params = {}) => {

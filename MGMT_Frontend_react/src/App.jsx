@@ -115,6 +115,12 @@ import DaindinDMC from './Pages/Property/Daily/DaindinDMC.jsx';
 import TaxCollectionDMC from './Pages/Property/TaxCollectionDemand/TaxCollectionDMC.jsx';
 import TCDPrabhagDMC from './Pages/Property/TaxCollectionDemand/TCDPrabhagDMC.jsx';
 import TCDWardDMC from './Pages/Property/TaxCollectionDemand/TCDWardDMC.jsx';
+import TaxCollectionWardWiseDMC from './Pages/Property/WardwiseTaxCollection/TaxCollectionWardWiseDMC.jsx';
+import TaxCollectionbyprabhagDMC from './Pages/Property/WardwiseTaxCollection/TaxCollectionbyprabhagDMC.jsx';
+import TaxCollectionWardWiseinBlockDMC from './Pages/Property/WardwiseTaxCollection/TaxCollectionWardWiseinBlockDMC.jsx';
+import LegalIllegalDMC from './Pages/Property/LegalIllegal/LegalIllegalDMC.jsx';
+import LegalPrabhagDMC from './Pages/Property/LegalIllegal/LegalPrabhagDMC.jsx';
+import LegalBlockDMC from './Pages/Property/LegalIllegal/LegalBlockDMC.jsx';
 
 function App() {
   return (
@@ -143,20 +149,23 @@ function App() {
             {/* first tile */}
             {/* first tile */}
             <Route path="/dailycollection" element={<Daindin />} />
-             <Route path="/dailycollectionDMC" element={<DaindinDMC />} />
+            <Route path="/dailycollectionDMC" element={<DaindinDMC />} />
 
             {/* second tile */}
             <Route path="/TaxCollectionDemand" element={<TaxCollection />} />
             <Route path="/TaxCollectionDemandDMC" element={<TaxCollectionDMC />} />
             <Route path="/TCDPrabhag" element={<TCDPrabhag />} />
-            <Route path="/TCDPrabhagDMC" element={<TCDPrabhagDMC />}/>
+            <Route path="/TCDPrabhagDMC" element={<TCDPrabhagDMC />} />
             <Route path="/TCDWard" element={<TCDWard />} />
-            <Route path="/TCDWardDMC" element={<TCDWardDMC/>} />
+            <Route path="/TCDWardDMC" element={<TCDWardDMC />} />
 
             {/* third tile */}
             <Route path="/TaxCollectionWardWise" element={<TaxCollectionWardWise />} />
+            <Route path="/TaxCollectionWardWiseDMC" element={<TaxCollectionWardWiseDMC />} />
             <Route path="/TaxCollectionbyprabhag" element={<TaxCollectionbyprabhag />} />
+            <Route path="/TaxCollectionbyprabhagDMC" element={<TaxCollectionbyprabhagDMC />} />
             <Route path='/TaxCollectionWardWiseinBlock' element={<TaxCollectionWardWiseinBlock />} />
+            <Route path='/TaxCollectionWardWiseinBlockDMC' element={<TaxCollectionWardWiseinBlockDMC />} />
 
             {/* fourth tile */}
             <Route path="/DefaulterListProp" element={<DefaulterListProp />} />
@@ -171,8 +180,11 @@ function App() {
 
             {/* seventh tile */}
             <Route path="/LegalIllegal" element={<LegalIllegal />} />
+            <Route path="/LegalIllegalDMC" element={<LegalIllegalDMC />} />
             <Route path="/LegalBlock" element={<LegalBlock />} />
+            <Route path="/LegalBlockDMC" element={<LegalBlockDMC />} />
             <Route path="/LegalPrabhag" element={<LegalPrabhag />} />
+            <Route path="/LegalPrabhagDMC" element={<LegalPrabhagDMC />} />
 
             {/* eighth tile */}
             <Route path="/ResidentCommerical" element={<ResidentCommerical />} />
