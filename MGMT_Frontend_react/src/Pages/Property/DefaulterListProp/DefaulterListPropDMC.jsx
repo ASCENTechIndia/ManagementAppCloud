@@ -387,6 +387,14 @@ const DefaulterListPropDMC = () => {
               }}
               pagination={true}
               rowsPerPage={10}
+              columnStyles={{
+                Name: { textAlign: "left" },
+              }}
+              customCellRenderer={{
+                prop_owner: (value) => (
+                  <div className="text-left">{value || "-"}</div>
+                ),
+              }}
             />
           </div>
         </section>
