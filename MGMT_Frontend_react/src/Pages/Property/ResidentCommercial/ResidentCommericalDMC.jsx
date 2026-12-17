@@ -285,7 +285,7 @@ const ResidentCommericalDMC = () => {
                       textDecoration: "underline",
                     }}
                     onClick={() =>
-                      navigate("/ward-details", {
+                      navigate("/ward-detailsDMC", {
                         state: { wardId: row.wardId, wardName: row.prabhag },
                       })
                     }

@@ -120,6 +120,8 @@ import DivisionWisePrctPrabhagDMC from './Pages/Property/DivisionWisePrecentRpt/
 import DivisionWisePrctBlockDMC from './Pages/Property/DivisionWisePrecentRpt/DivisionWisePrctBlockDMC.jsx';
 import WardwiseDailyCollectionDMC from './Pages/Property/WardwiseDailyCollection/WardwiseDailyCollectionDMC.jsx';
 import ResidentCommericalDMC from './Pages/Property/ResidentCommercial/ResidentCommericalDMC.jsx';
+import ResidentCommericalPrabhagDMC from './Pages/Property/ResidentCommercial/ResidentCommericalPrabhagDMC.jsx';
+import ResidentCommericalBlockDMC from './Pages/Property/ResidentCommercial/ResidentCommericalBlockDMC.jsx';
 
 function App() {
   return (
@@ -187,7 +189,9 @@ function App() {
             <Route path="/ResidentCommerical" element={<ResidentCommerical />} />
             <Route path="/ResidentCommericalDMC" element={<ResidentCommericalDMC />} />
             <Route path="/ward-details" element={<ResidentCommericalPrabhag />} />
+            <Route path="/ward-detailsDMC" element={<ResidentCommericalPrabhagDMC />} />
             <Route path="/block-details" element={<ResidentCommericalBlock />} />
+             <Route path="/block-detailsDMC" element={<ResidentCommericalBlockDMC />} />
 
             {/* Water */}
             <Route path="/DailyTaxCollection" element={<DailyTaxCollection />} />
