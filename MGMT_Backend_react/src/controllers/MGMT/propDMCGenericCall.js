@@ -13,6 +13,14 @@ const escapeXml = (value) =>
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&apos;");
 
+let soapCallQueue = Promise.resolve();
+
+const enqueueSoapCall = (fn) => {
+    const next = soapCallQueue.then(fn, fn);
+    soapCallQueue = next.catch(() => { });
+    return next;
+};
+
 const normalizeXmlRows = (rows) => {
     if (!rows) return null;
     const list = Array.isArray(rows) ? rows : [rows];
@@ -111,19 +119,21 @@ const propDMCGenericCall = async (req, res) => {
       </soapenv:Envelope>
         `.trim();
 
-        // 2. Call SOAP API
-        const apiRes = await axios.post(
-            propDMCGenericCallURL,
-            xmlBody,
-            {
-                headers: {
-                    "Content-Type": "text/xml; charset=utf-8",
-                    SOAPAction:
-                        "http://tempuri.org/IService/CallGenricFetch",
-                },
-                timeout: 20000,
-                responseType: "text",
-            }
+        // 2. Call SOAP API (serialized to avoid concurrent .NET Service.svc collisions)
+        const apiRes = await enqueueSoapCall(() =>
+            axios.post(
+                propDMCGenericCallURL,
+                xmlBody,
+                {
+                    headers: {
+                        "Content-Type": "text/xml; charset=utf-8",
+                        SOAPAction:
+                            "http://tempuri.org/IService/CallGenricFetch",
+                    },
+                    timeout: 20000,
+                    responseType: "text",
+                }
+            )
         );
 
         // 3. Convert XML response into JSON
@@ -170,6 +180,19 @@ const propDMCGenericCall = async (req, res) => {
                 data,
                 raw: result,
             });
+        }
+
+        if (typeof result === "string" && /^\d+\$/.test(result)) {
+            const [errorCode, message] = result.split("$");
+            if (Number(errorCode) === 0) {
+                return res.status(200).json({
+                    errorcode: 0,
+                    message: message || "Service error",
+                    userConfig: {},
+                    data: result,
+                    raw: result,
+                });
+            }
         }
 
         const data = parseResultData(result, parser);
