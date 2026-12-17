@@ -22,6 +22,7 @@ import {
 const WardwiseDailyCollection = () => {
   const { user } = useAuth();
   const userId = user?.userId;
+  const ulbId = user?.data?.OrgId;
   const navigate = useNavigate();
   const { setLoading } = useLoader();
   const tableRef = useRef(null);
@@ -59,7 +60,8 @@ const WardwiseDailyCollection = () => {
       setLoading(true);
       const payload = {
         Request1:
-          `MobApp$Wt_MIS_DailyCollward$${userId}$1~${formatDateForAPI(values.from)}~${formatDateForAPI(values.to)}`,
+          `MobApp$Wt_MIS_DailyCollward$${userId}$${ulbId}~${formatDateForAPI(values.from)
+          } ~${formatDateForAPI(values.to)} `,
         Request2: "",
         Request3: "",
         Request4: "",
@@ -77,7 +79,7 @@ const WardwiseDailyCollection = () => {
           ward_name: data.ward_name,
           arrears: data.Arrears,
           current: data.Current,
-          total: data.total,
+          total: data.Total || data.total,
         }));
         setTableData(data);
         const bothChartData = data.map((data) => ({
@@ -230,6 +232,8 @@ const WardwiseDailyCollection = () => {
                 data={tableData}
                 headers={tableHeader}
                 keyMapping={tableKeyMapping}
+                pagination={true}
+                rowsPerPage={10}
               />
               {/* )} */}
             </div>

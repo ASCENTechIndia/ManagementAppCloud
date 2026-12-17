@@ -116,8 +116,8 @@ const DaindinDMC = () => {
         : "";
     const bodyMessage =
       typeof message === "string" &&
-      message.trim() &&
-      message.trim().toUpperCase() !== "SUCCESS"
+        message.trim() &&
+        message.trim().toUpperCase() !== "SUCCESS"
         ? message.trim()
         : "";
 

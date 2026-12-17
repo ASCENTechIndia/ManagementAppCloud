@@ -38,7 +38,7 @@ const SingleRecovery = () => {
       try {
         setLoading(true);
         const payload = {
-          Request1: `CollectionCenter$prabhag_demcollper$${user.userId}$${orgId}~~`,
+          Request1: `CollectionCenter$Wt_Ward_demcollper$${user.userId}$${orgId}~~`,
           Request2: "a",
           Request3: "a",
           Request4: "a",
@@ -52,10 +52,12 @@ const SingleRecovery = () => {
 
         const numericData = jsonData.map((item) => ({
           ...item,
-          demand: parseFloat(item.demand) || 0,
-          totcol: parseFloat(item.totcol) || 0,
-          outstd: parseFloat(item.outstd) || 0,
-          colper: parseFloat(item.colper) || 0,
+          ward_id: item.wardid ?? item.ward_id,
+          ward_name: (item.wardnm ?? item.ward_name ?? "").toString().trim(),
+          demand: parseFloat(item.dmd ?? item.demand) || 0,
+          totcol: parseFloat(item.coll ?? item.totcol) || 0,
+          outstd: parseFloat(item.outst ?? item.outstd) || 0,
+          colper: parseFloat(item.Per ?? item.per ?? item.colper) || 0,
         }));
 
         const totalRow = numericData.reduce(
@@ -159,7 +161,7 @@ const SingleRecovery = () => {
           <CustomButton
             variant="view-toggle"
             active={activeView === "bar"}
-            onClick={() => {  
+            onClick={() => {
               setActiveView("bar");
               barRef.current.scrollIntoView({
                 behavior: "smooth",
@@ -185,6 +187,8 @@ const SingleRecovery = () => {
               Arrears: "outstd",
               Percentage: "colper",
             }}
+            pagination={true}
+            rowsPerPage={10}
             customCellRenderer={{
               ward_name: (value, row) => (
                 <span
