@@ -197,24 +197,24 @@ const SingleRecoveryPrabhag = () => {
             }}
             pagination={true}
             rowsPerPage={10}
-            customCellRenderer={{
-              zone_name: (value, row) => (
-                <span
-                  style={{
-                    color: row.zone_name !== "एकूण" ? "#007bff" : "black",
-                    cursor: row.zone_name !== "एकूण" ? "pointer" : "default",
-                    textDecoration:
-                      row.zone_name !== "एकूण" ? "underline" : "none",
-                  }}
-                  onClick={() =>
-                    row.zone_name !== "एकूण" &&
-                    navigate("/SingleRecoveryBlock", { state: { wardId: wardId, wardName: wardName, zoneId: row.zone_id, zoneName: row.zone_name } })
-                  }
-                >
-                  {value}
-                </span>
-              ),
-            }}
+          // customCellRenderer={{
+          //   zone_name: (value, row) => (
+          //     <span
+          //       style={{
+          //         color: row.zone_name !== "एकूण" ? "#007bff" : "black",
+          //         cursor: row.zone_name !== "एकूण" ? "pointer" : "default",
+          //         textDecoration:
+          //           row.zone_name !== "एकूण" ? "underline" : "none",
+          //       }}
+          //       onClick={() =>
+          //         row.zone_name !== "एकूण" &&
+          //         navigate("/SingleRecoveryBlock", { state: { wardId: wardId, wardName: wardName, zoneId: row.zone_id, zoneName: row.zone_name } })
+          //       }
+          //     >
+          //       {value}
+          //     </span>
+          //   ),
+          // }}
           />
           {/* )} */}
         </div>

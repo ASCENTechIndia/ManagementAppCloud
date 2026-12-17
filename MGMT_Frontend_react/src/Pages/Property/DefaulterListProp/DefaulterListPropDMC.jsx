@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Label from "../../../Components/Label/Label";
 import InputField from "../../../Components/InputField/InputField";
 import { Field, Form, Formik, ErrorMessage } from "formik";
@@ -22,11 +22,11 @@ const DefaulterListPropDMC = () => {
   const { setLoading } = useLoader();
   const { user } = useAuth();
   const tableRef = useRef(null);
-  const orgId = user?.data?.OrgId;
   const userid = user?.userId || "";
   const navigate = useNavigate();
-  const flag = import.meta.env.VITE_PROPFLAG || "MobApp";
+  const flag = import.meta.env.VITE_PROPFLAG || import.meta.env.VITE_FLAG || "MobApp";
   const [tableData, setTableData] = useState([]);
+  const [prabhagOptions, setPrabhagOptions] = useState([]);
   const headers = [
     "Name",
     "Zone",
@@ -44,14 +44,137 @@ const DefaulterListPropDMC = () => {
 
   const toast = (msg) => alert(msg);
 
+  const parsePrabhagList = (responseBody) => {
+    const { data: rawData, raw } = responseBody || {};
+
+    if (Array.isArray(rawData?.jsondata)) {
+      return rawData.jsondata.map((item) => ({
+        value: String(item.ward_id ?? item.prabhag_id ?? item.id ?? ""),
+        label: String(item.ward_name ?? item.prabhag_name ?? item.name ?? ""),
+      }));
+    }
+
+    const hashParts =
+      typeof raw === "string" && raw.includes("#")
+        ? raw.split("#").map((part) => part.trim())
+        : [];
+    const dataString =
+      (typeof rawData === "string" && rawData.trim()) ||
+      (hashParts.length >= 3 ? hashParts.slice(2).join("#").trim() : "");
+
+    if (!dataString) return [];
+
+    return dataString
+      .split("$")
+      .map((token) => token.trim())
+      .filter(Boolean)
+      .map((token) => {
+        const dashIndex = token.indexOf("-");
+        const value =
+          dashIndex !== -1 ? token.slice(0, dashIndex).trim() : token;
+        const label =
+          dashIndex !== -1 ? token.slice(dashIndex + 1).trim() : token;
+        return { value, label };
+      })
+      .sort((a, b) =>
+        a.label.localeCompare(b.label, undefined, { numeric: true })
+      );
+  };
+
+  const parseDefaulterResponse = (responseBody) => {
+    const { errorcode, message, data: rawData, raw } = responseBody || {};
+
+    if (Array.isArray(rawData?.jsondata)) {
+      return { rows: rawData.jsondata, errorMsg: null };
+    }
+
+    const hashParts =
+      typeof raw === "string" && raw.includes("#")
+        ? raw.split("#").map((part) => part.trim())
+        : [];
+    const dataString =
+      (typeof rawData === "string" && rawData) ||
+      (hashParts.length >= 3 ? hashParts.slice(2).join("#") : "");
+
+    if (dataString && dataString.includes("$")) {
+      const tokens = dataString.split("$");
+      if (tokens.length > 0 && tokens[tokens.length - 1] === "") {
+        tokens.pop();
+      }
+
+      const rows = [];
+      for (let i = 0; i + 8 < tokens.length; i += 9) {
+        rows.push({
+          prop_owner: tokens[i].trim(),
+          zonename: tokens[i + 1].trim(),
+          blockname: tokens[i + 2].trim(),
+          propno: tokens[i + 3].trim(),
+          pbaltax: tokens[i + 4].trim(),
+          baltax: tokens[i + 5].trim(),
+          total: tokens[i + 6].trim(),
+          mobile: tokens[i + 8].trim(),
+        });
+      }
+
+      if (rows.length > 0) {
+        return { rows, errorMsg: null };
+      }
+    }
+
+    const bodyMessage =
+      typeof message === "string" &&
+        message.trim() &&
+        !message.trim().toUpperCase().startsWith("SUCCESS")
+        ? message.trim()
+        : "";
+
+    return {
+      rows: [],
+      errorMsg:
+        bodyMessage ||
+        (errorcode && errorcode !== 9999 ? `Error code: ${errorcode}` : "") ||
+        "No data found.",
+    };
+  };
+
+  useEffect(() => {
+    if (!userid) return;
+    let isActive = true;
+
+    const fetchPrabhagList = async () => {
+      try {
+        const { data } = await apiService.post("propDMCgeneric-call", {
+          Request1: `${flag}$Prabhag_List$${userid}$`,
+          Request2: "",
+          Request3: "",
+          Request4: "",
+          Request5: "",
+          Request6: "",
+          Request7: "",
+        });
+
+        if (isActive && data?.errorcode === 9999) {
+          setPrabhagOptions(parsePrabhagList(data));
+        }
+      } catch (error) {
+        console.error("Error fetching Prabhag list:", error);
+      }
+    };
+
+    fetchPrabhagList();
+    return () => {
+      isActive = false;
+    };
+  }, [userid, flag]);
+
   const handleSubmit = async (values) => {
-    const { amount, demand, number } = values;
+    const { amount, demand, number, prabhag } = values;
 
     try {
       setLoading(true);
 
       const payload = {
-        Request1: `${flag}$Defaulter_List$${userid}$${orgId}~${number}~~${amount}~${demand}~~`,
+        Request1: `${flag}$Defaulter_List$${userid}$${number}~${prabhag}~${amount}~${demand}~~`,
         Request2: "",
         Request3: "",
         Request4: "",
@@ -61,17 +184,19 @@ const DefaulterListPropDMC = () => {
       };
 
       const { data } = await apiService.post("propDMCgeneric-call", payload);
+      const { rows, errorMsg } = parseDefaulterResponse(data);
 
-      if (data?.errorcode === 9999 && Array.isArray(data?.data?.jsondata)) {
-        setTableData(data.data.jsondata);
+      if (rows.length > 0) {
+        setTableData(rows);
         setTimeout(() => {
-          tableRef.current.scrollIntoView({
+          tableRef.current?.scrollIntoView({
             behavior: "smooth",
-            block: "center"
+            block: "center",
           });
-        }, 100)
+        }, 100);
       } else {
-        toast("No data found.");
+        setTableData([]);
+        toast(errorMsg);
       }
     } catch (error) {
       console.error(error);
@@ -93,6 +218,7 @@ const DefaulterListPropDMC = () => {
         initialValues={{
           amount: "",
           number: "",
+          prabhag: "",
           demand: 1,
           usageType: 1,
           buildType: 1,
@@ -115,20 +241,33 @@ const DefaulterListPropDMC = () => {
               >
                 <div className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <Label text="No. of Entries :" required />
-                      <Field
-                        name="number"
-                        className="form-select"
-                        component={InputField}
-                        type="text"
-                        placeholder="Enter Top Count"
-                      />
-                      <ErrorMessage
-                        name="number"
-                        component="div"
-                        className="text-red-500 text-sm mt-1"
-                      />
+                    <div className="space-y-4">
+                      <div>
+                        <Label text="No. of Entries :" required />
+                        <Field
+                          name="number"
+                          className="form-select"
+                          component={InputField}
+                          type="text"
+                          placeholder="Enter Top Count"
+                        />
+                        <ErrorMessage
+                          name="number"
+                          component="div"
+                          className="text-red-500 text-sm mt-1"
+                        />
+                      </div>
+
+                      <div>
+                        <Label text="Prabhag :" />
+                        <Field
+                          name="prabhag"
+                          component={InputField}
+                          type="dropdown"
+                          options={prabhagOptions}
+                          placeholder="Select Prabhag"
+                        />
+                      </div>
                     </div>
 
                     <div>
