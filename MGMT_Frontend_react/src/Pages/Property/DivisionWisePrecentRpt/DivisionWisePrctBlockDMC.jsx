@@ -88,7 +88,7 @@ const DivisionWisePrctBlockDMC = () => {
           Per: parseFloat(tokens[i + 7]) || 0,
         });
       }
-
+      console.log("rows", rows)
       if (rows.length > 0) {
         return { rows, errorMsg: null };
       }

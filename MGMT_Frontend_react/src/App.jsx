@@ -119,6 +119,7 @@ import DivisionWisePrecentRptDMC from './Pages/Property/DivisionWisePrecentRpt/D
 import DivisionWisePrctPrabhagDMC from './Pages/Property/DivisionWisePrecentRpt/DivisionWisePrctPrabhagDMC.jsx';
 import DivisionWisePrctBlockDMC from './Pages/Property/DivisionWisePrecentRpt/DivisionWisePrctBlockDMC.jsx';
 import WardwiseDailyCollectionDMC from './Pages/Property/WardwiseDailyCollection/WardwiseDailyCollectionDMC.jsx';
+import ResidentCommericalDMC from './Pages/Property/ResidentCommercial/ResidentCommericalDMC.jsx';
 
 function App() {
   return (
@@ -184,6 +185,7 @@ function App() {
 
             {/* eighth tile */}
             <Route path="/ResidentCommerical" element={<ResidentCommerical />} />
+            <Route path="/ResidentCommericalDMC" element={<ResidentCommericalDMC />} />
             <Route path="/ward-details" element={<ResidentCommericalPrabhag />} />
             <Route path="/block-details" element={<ResidentCommericalBlock />} />
 

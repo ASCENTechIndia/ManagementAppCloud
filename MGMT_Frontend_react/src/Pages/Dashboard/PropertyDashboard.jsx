@@ -186,7 +186,8 @@ export default function PropertyDashboard() {
       title: "Resident / Commercial",
       // hint: "",
       icon: FaHome,
-      route: "ResidentCommerical",
+      route:  ulbCode?.trim().toUpperCase() === "DMC"
+          ? "ResidentCommericalDMC":"ResidentCommerical",
       iconBg: "bg-gradient-to-br from-teal-500 to-cyan-400",
     },
   ];

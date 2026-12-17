@@ -76,18 +76,18 @@ const DivisionWisePrctPrabhagDMC = () => {
       const tokens = rowsString.split("$").filter((token) => token.trim() !== "");
 
       const rows = [];
-      for (let i = 0; i + 7 < tokens.length; i += 8) {
+      for (let i = 0; i + 6 < tokens.length; i += 7) {
         rows.push({
           ward_id: tokens[i].trim(),
-          zone_id: tokens[i + 2].trim(),
-          zone_name: tokens[i + 3].trim() || "-",
-          dmd: parseFloat(tokens[i + 4]) || 0,
-          coll: parseFloat(tokens[i + 5]) || 0,
-          outst: parseFloat(tokens[i + 6]) || 0,
-          Per: parseFloat(tokens[i + 7]) || 0,
+          zone_id: tokens[i + 1].trim(),
+          zone_name: tokens[i + 2].trim() || "-",
+          dmd: parseFloat(tokens[i + 3]) || 0,
+          coll: parseFloat(tokens[i + 4]) || 0,
+          outst: parseFloat(tokens[i + 5]) || 0,
+          Per: parseFloat(tokens[i + 6]) || 0,
         });
       }
-
+      console.log("rows", rows)
       if (rows.length > 0) {
         return { rows, errorMsg: null };
       }
