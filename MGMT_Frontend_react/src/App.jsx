@@ -128,6 +128,7 @@ import WardwiseDailyCollectionDMC from './Pages/Property/WardwiseDailyCollection
 import ResidentCommericalDMC from './Pages/Property/ResidentCommercial/ResidentCommericalDMC.jsx';
 import ResidentCommericalPrabhagDMC from './Pages/Property/ResidentCommercial/ResidentCommericalPrabhagDMC.jsx';
 import ResidentCommericalBlockDMC from './Pages/Property/ResidentCommercial/ResidentCommericalBlockDMC.jsx';
+import DefaulterListPropDMC from './Pages/Property/DefaulterListProp/DefaulterListPropDMC.jsx';
 
 function App() {
   return (
@@ -176,6 +177,7 @@ function App() {
 
             {/* fourth tile */}
             <Route path="/DefaulterListProp" element={<DefaulterListProp />} />
+            <Route path="/DefaulterListPropDMC" element={<DefaulterListPropDMC />} />
 
             {/* fifth tile */}
             <Route path="/DivisionWisePrecentRpt" element={<DivisionWisePrecentRpt />} />
@@ -203,7 +205,7 @@ function App() {
             <Route path="/ward-details" element={<ResidentCommericalPrabhag />} />
             <Route path="/ward-detailsDMC" element={<ResidentCommericalPrabhagDMC />} />
             <Route path="/block-details" element={<ResidentCommericalBlock />} />
-             <Route path="/block-detailsDMC" element={<ResidentCommericalBlockDMC />} />
+            <Route path="/block-detailsDMC" element={<ResidentCommericalBlockDMC />} />
 
             {/* Water */}
             <Route path="/DailyTaxCollection" element={<DailyTaxCollection />} />
