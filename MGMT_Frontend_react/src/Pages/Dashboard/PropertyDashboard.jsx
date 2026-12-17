@@ -160,7 +160,8 @@ export default function PropertyDashboard() {
       title: "Division wise Percentage Report",
       // hint: "",
       icon: PiSealPercentFill,
-      route: "DivisionWisePrecentRpt",
+      route: ulbCode?.trim().toUpperCase() === "DMC"
+          ? "DivisionWisePrecentRptDMC":"DivisionWisePrecentRpt",
       iconBg: "bg-gradient-to-br from-pink-500 to-rose-400",
     },
     {
@@ -168,7 +169,9 @@ export default function PropertyDashboard() {
       title: "Wardwise Daily Collection",
       // hint: "",
       icon: BsGraphUp,
-      route: "collection_graph",
+      route:PiSealPercentFill,
+      route: ulbCode?.trim().toUpperCase() === "DMC"
+          ?  "collection_graphDMC":"collection_graph",
       iconBg: "bg-gradient-to-br from-red-500 to-orange-400",
     },
     {
@@ -185,7 +188,8 @@ export default function PropertyDashboard() {
       title: "Resident / Commercial",
       // hint: "",
       icon: FaHome,
-      route: "ResidentCommerical",
+      route:  ulbCode?.trim().toUpperCase() === "DMC"
+          ? "ResidentCommericalDMC":"ResidentCommerical",
       iconBg: "bg-gradient-to-br from-teal-500 to-cyan-400",
     },
   ];

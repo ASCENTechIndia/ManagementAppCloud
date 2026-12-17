@@ -121,6 +121,11 @@ import TaxCollectionWardWiseinBlockDMC from './Pages/Property/WardwiseTaxCollect
 import LegalIllegalDMC from './Pages/Property/LegalIllegal/LegalIllegalDMC.jsx';
 import LegalPrabhagDMC from './Pages/Property/LegalIllegal/LegalPrabhagDMC.jsx';
 import LegalBlockDMC from './Pages/Property/LegalIllegal/LegalBlockDMC.jsx';
+import DivisionWisePrecentRptDMC from './Pages/Property/DivisionWisePrecentRpt/DivisionWisePrecentRptDMC.jsx';
+import DivisionWisePrctPrabhagDMC from './Pages/Property/DivisionWisePrecentRpt/DivisionWisePrctPrabhagDMC.jsx';
+import DivisionWisePrctBlockDMC from './Pages/Property/DivisionWisePrecentRpt/DivisionWisePrctBlockDMC.jsx';
+import WardwiseDailyCollectionDMC from './Pages/Property/WardwiseDailyCollection/WardwiseDailyCollectionDMC.jsx';
+import ResidentCommericalDMC from './Pages/Property/ResidentCommercial/ResidentCommericalDMC.jsx';
 
 function App() {
   return (
@@ -172,11 +177,15 @@ function App() {
 
             {/* fifth tile */}
             <Route path="/DivisionWisePrecentRpt" element={<DivisionWisePrecentRpt />} />
+            <Route path="/DivisionWisePrecentRptDMC" element={<DivisionWisePrecentRptDMC />} />
             <Route path="/DivisionWisePrctPrabhag" element={<DivisionWisePrctPrabhag />} />
+            <Route path="/DivisionWisePrctPrabhagDMC" element={<DivisionWisePrctPrabhagDMC />} />
             <Route path="/DivisionWisePrctBlock" element={<DivisionWisePrctBlock />} />
+            <Route path="/DivisionWisePrctBlockDMC" element={<DivisionWisePrctBlockDMC />} />
 
             {/* sixth tile */}
             <Route path="/collection_graph" element={<WardwiseDailyCollection />} />
+            <Route path="/collection_graphDMC" element={<WardwiseDailyCollectionDMC />} />
 
             {/* seventh tile */}
             <Route path="/LegalIllegal" element={<LegalIllegal />} />
@@ -188,6 +197,7 @@ function App() {
 
             {/* eighth tile */}
             <Route path="/ResidentCommerical" element={<ResidentCommerical />} />
+            <Route path="/ResidentCommericalDMC" element={<ResidentCommericalDMC />} />
             <Route path="/ward-details" element={<ResidentCommericalPrabhag />} />
             <Route path="/block-details" element={<ResidentCommericalBlock />} />
 

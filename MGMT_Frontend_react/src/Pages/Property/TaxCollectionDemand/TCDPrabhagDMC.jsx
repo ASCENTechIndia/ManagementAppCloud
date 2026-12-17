@@ -207,7 +207,7 @@ const TCDPrabhagDMC = () => {
           <span>
             <span
               className="text-white/80 cursor-pointer hover:underline"
-              onClick={() => navigate("/TaxCollectionDemand")}
+              onClick={() => navigate("/TaxCollectionDemandDMC")}
             >
               All Wards
             </span>{" "}
