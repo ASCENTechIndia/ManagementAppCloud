@@ -13,7 +13,7 @@ import { encryptPassword } from '../../utils/encryption';
 import axios from 'axios';
 // Decode JWT payload locally to avoid duplicate bundle/import side-effects in Vite
 
-console.log(encryptPassword("1670"));
+console.log(encryptPassword("770"));
 
 const decodeToken = (token) => {
   try {
@@ -260,8 +260,8 @@ const Login = () => {
       <div className="w-[90%] sm:w-[430px] md:p-5">
         <div className="bg-white rounded-[30px] px-[30px] py-10 shadow-[0_20px_40px_rgba(0,0,0,0.18)] animate-fadeUp">
           < div className="w-[90px] h-[90px] mx-auto flex items-center justify-center relative" style={{
-              marginBottom: "20px"
-            }}>
+            marginBottom: "20px"
+          }}>
             {logoLoading && (
               <div
                 className="w-10 h-10 rounded-full border-4 border-[#e5edff] border-t-[#2155CD] animate-spin"
