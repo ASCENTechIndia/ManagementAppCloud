@@ -20,64 +20,7 @@ import { BsGraphUp } from "react-icons/bs";
 import DashboardCard from "../../Components/NewDashboardCard";
 import { useAuth } from "../../Context/AuthContext";
 import apiService from "../../../apiService";
-// const tilesData = [
-//   {
-//     id: 1,
-//     title: "Daily & Weekly Tax Collection",
-//     // hint: "",MGMT_Frontend_react\public\assets\dailytaxcollection.png
-//     img: "/assets/dailytaxcollection.png",
-//     route: "dailycollection",
-//   },
-//   {
-//     id: 2,
-//     title: "Wardwise Tax Demand",
-//     // hint: "",
-//     img: "/assets/wardwiswcollection.png",
-//     route: "TaxCollectionDemand",
-//   },
-//   {
-//     id: 3,
-//     title: "Wardwise Tax Collection",
-//     // hint: "New property demand",
-//     img: "/assets/wardwisetaxcollection.png",
-//     route: "TaxCollectionWardWise",
-//   },
-//   {
-//     id: 4,
-//     title: "Defaulter list",
-//     // hint: "Recent transactions",
-//     img: "/assets/thakbakidaryadi.png",
-//     route: "DefaulterListProp",
-//   },
-//   {
-//     id: 5,
-//     title: "Division wise Percentage Report",
-//     // hint: "",
-//     img: "/assets/divisionwisepercentagereport.png",
-//     route: "DivisionWisePrecentRpt",
-//   },
-//   {
-//     id: 6,
-//     title: "Wardwise Daily Collection",
-//     // hint: "",
-//     img: "/assets/wardwisedailytaxcollection.png",
-//     route: "collection_graph",
-//   },
-//   {
-//     id: 7,
-//     title: "Legal / Illegal",
-//     // hint: "",
-//     img: "/assets/legal.png",
-//     route: "LegalIllegal",
-//   },
-//   {
-//     id: 8,
-//     title: "Resident / Commercial",
-//     // hint: "",
-//     img: "/assets/residentcommercial.png",
-//     route: "ResidentCommerical",
-//   },
-// ];
+
 // console.log("ulbcode", ulbCode);
 const ULB_CODES = new Set(["DMC", "MMC", "LMC", "LCMC"]);
 
@@ -210,65 +153,6 @@ export default function PropertyDashboard() {
     }
   };
   return (
-    // <div className="min-h-screen bg-gray-100 text-gray-800 font-sans p-4">
-    //   <div className="fixed top-0 left-0 w-full z-[1000]">
-    //     <TopHeader />
-    //   </div>
-    //   <main className="max-w-md mx-auto pt-[80px] sm:pt-[60px]">
-    //     {/* Search Bar */}
-    //     <div className="flex gap-4 text-center mb-8">
-    //       <Button
-    //         onClick={() => {
-    //           navigate("/home");
-    //         }}
-    //       >
-    //         <i className="bi bi-arrow-left"></i>
-    //       </Button>
-    //       <h1
-    //         style={{
-    //           textAlign: "center",
-    //           fontWeight: 500,
-    //           color: "rgb(100, 35, 200)",
-    //         }}
-    //       >
-    //         Property Dashboard
-    //       </h1>
-    //     </div>
-
-    //     {/* Tiles Grid */}
-    //     <div className="grid grid-cols-2 [@media(max-width:400px)]:grid-cols-1 gap-4">
-    //       {filteredTiles.map((tile) => (
-    //         <button
-    //           key={tile.id}
-    //           onClick={() => openFeature(tile.route)}
-    //           className="relative flex items-center gap-3 bg-white rounded-2xl p-3 border border-gray-200 shadow-md hover:-translate-y-1 hover:shadow-lg hover:bg-gray-50 transition-all text-left"
-    //         >
-    //           <div className="w-16 h-16 flex items-center justify-center rounded-xl bg-indigo-50 overflow-hidden flex-shrink-0">
-    //             {tile.img ? (
-    //               <img
-    //                 src={tile.img}
-    //                 alt={tile.title}
-    //                 className="w-full h-full object-cover"
-    //               />
-    //             ) : (
-    //               <i className={tile.icon}></i>
-    //             )}
-    //           </div>
-    //           <div>
-    //             <div className="font-semibold text-sm sm:text-base leading-snug">
-    //               {tile.title}{" "}
-    //             </div>
-    //             <div className="text-gray-500 text-xs sm:text-sm mt-1">
-    //               {tile.hint}
-    //             </div>
-    //           </div>
-    //         </button>
-    //       ))}
-    //     </div>
-
-    //     <div className="h-20"></div>
-    //   </main>
-    // </div>
     <div className="min-h-screen bg-[#eef4ff] font-sans pb-6">
       <PageHeader
         title="Property Dashboard"
