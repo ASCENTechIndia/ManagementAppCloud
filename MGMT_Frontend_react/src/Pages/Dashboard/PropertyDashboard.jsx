@@ -79,6 +79,8 @@ import apiService from "../../../apiService";
 //   },
 // ];
 // console.log("ulbcode", ulbCode);
+const ULB_CODES = new Set(["DMC", "MMC", "LMC", "LCMC"]);
+
 export default function PropertyDashboard() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
@@ -117,16 +119,15 @@ export default function PropertyDashboard() {
     fetchUlbCode(orgId);
   }, [orgId, fetchUlbCode]);
 
+  const isUlb = ULB_CODES.has(ulbCode?.trim().toUpperCase());
+
   const tilesData = [
     {
       id: 1,
       title: "Daily & Weekly Tax Collection",
       // hint: "",MGMT_Frontend_react\public\assets\dailytaxcollection.png
       icon: FaWallet,
-      route:
-        ulbCode?.trim().toUpperCase() === "DMC"
-          ? "dailycollectionDMC"
-          : "dailycollection",
+      route: isUlb ? "dailycollectionDMC" : "dailycollection",
       iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400",
     },
     {
@@ -134,8 +135,7 @@ export default function PropertyDashboard() {
       title: "Wardwise Tax Demand",
       // hint: "",
       icon: FaMoneyBillAlt,
-      route: ulbCode?.trim().toUpperCase() === "DMC"
-        ? "TaxCollectionDemandDMC" : "TaxCollectionDemand",
+      route: isUlb ? "TaxCollectionDemandDMC" : "TaxCollectionDemand",
       iconBg: "bg-gradient-to-br from-emerald-500 to-green-400",
     },
     {
@@ -143,8 +143,7 @@ export default function PropertyDashboard() {
       title: "Wardwise Tax Collection",
       // hint: "New property demand",
       icon: GiMoneyStack,
-      route: ulbCode?.trim().toUpperCase() === "DMC"
-        ? "TaxCollectionWardWiseDMC" : "TaxCollectionWardWise",
+      route: isUlb ? "TaxCollectionWardWiseDMC" : "TaxCollectionWardWise",
       iconBg: "bg-gradient-to-br from-purple-500 to-violet-400",
     },
     {
@@ -152,8 +151,7 @@ export default function PropertyDashboard() {
       title: "Defaulter list",
       // hint: "Recent transactions",
       icon: TbMoneybag,
-      route: ulbCode?.trim().toUpperCase() === "DMC"
-        ? "DefaulterListPropDMC" : "DefaulterListProp",
+      route: isUlb ? "DefaulterListPropDMC" : "DefaulterListProp",
       iconBg: "bg-gradient-to-br from-orange-500 to-amber-400",
     },
     {
@@ -161,8 +159,9 @@ export default function PropertyDashboard() {
       title: "Division wise Percentage Report",
       // hint: "",
       icon: PiSealPercentFill,
-      route: ulbCode?.trim().toUpperCase() === "DMC"
-        ? "DivisionWisePrecentRptDMC" : "DivisionWisePrecentRpt",
+      route: isUlb
+        ? "DivisionWisePrecentRptDMC"
+        : "DivisionWisePrecentRpt",
       iconBg: "bg-gradient-to-br from-pink-500 to-rose-400",
     },
     {
@@ -170,9 +169,7 @@ export default function PropertyDashboard() {
       title: "Wardwise Daily Collection",
       // hint: "",
       icon: BsGraphUp,
-      route: PiSealPercentFill,
-      route: ulbCode?.trim().toUpperCase() === "DMC"
-        ? "collection_graphDMC" : "collection_graph",
+      route: isUlb ? "collection_graphDMC" : "collection_graph",
       iconBg: "bg-gradient-to-br from-red-500 to-orange-400",
     },
     {
@@ -180,8 +177,7 @@ export default function PropertyDashboard() {
       title: "Legal / Illegal",
       // hint: "",
       icon: FaUniversity,
-      route: ulbCode?.trim().toUpperCase() === "DMC"
-        ? "LegalIllegalDMC" : "LegalIllegal",
+      route: isUlb ? "LegalIllegalDMC" : "LegalIllegal",
       iconBg: "bg-gradient-to-br from-indigo-500 to-blue-400",
     },
     {
@@ -189,8 +185,7 @@ export default function PropertyDashboard() {
       title: "Resident / Commercial",
       // hint: "",
       icon: FaHome,
-      route: ulbCode?.trim().toUpperCase() === "DMC"
-        ? "ResidentCommericalDMC" : "ResidentCommerical",
+      route: isUlb ? "ResidentCommericalDMC" : "ResidentCommerical",
       iconBg: "bg-gradient-to-br from-teal-500 to-cyan-400",
     },
   ];
