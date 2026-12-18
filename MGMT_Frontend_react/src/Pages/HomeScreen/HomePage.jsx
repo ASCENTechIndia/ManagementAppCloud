@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import Navbar from "../../HOC/Navbar/Navbar";
 import TopHeader from "../../HOC/TopHeader/TopHeader";
 import {
@@ -17,8 +17,6 @@ import {
   BsBuildingFillCheck,
   BsMegaphoneFill,
   BsExclamationTriangleFill,
-  BsArrowLeft,
-  BsGridFill,
 } from "react-icons/bs";
 import {
   FaUserCircle,
@@ -35,7 +33,6 @@ import {
 import "./NewHomeScreenstyles.css";
 import { useAuth } from "../../Context/AuthContext";
 import HeaderUserButton from "../../Components/NewLayout/HeaderUserButton";
-import CustomButton from "../../Components/NewLayout/CustomButton";
 import apiService from "../../../apiService";
 
 // const departments = [
@@ -313,24 +310,13 @@ const JCMC_ROUTES = new Set([
 
 const DASHBOARD_BASE_URL = "https://dmadashboard.nagarkaryavalinew.com/";
 
-const homeTiles = [
-  {
-    name: "Dashboard",
-    subtitle: "",
-    icon: FaChartPie,
-    border: "border-l-blue-500",
-    iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400",
-    isDashboardTile: true,
-  },
-  {
-    name: "Department",
-    subtitle: "All Departments & Services",
-    icon: BsGridFill,
-    border: "border-l-indigo-600",
-    iconBg: "bg-gradient-to-br from-indigo-600 to-purple-500",
-    isDepartmentTile: true,
-  },
-];
+const dashboardTile = {
+  name: "Dashboard",
+  subtitle: "",
+  icon: FaChartPie,
+  border: "border-l-blue-500",
+  iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400",
+};
 
 const ServiceTile = ({ item, onClick }) => {
   const Icon = item.icon;
@@ -353,15 +339,17 @@ const ServiceTile = ({ item, onClick }) => {
 
         <div>
           <h4 className="tile-title">{item.name}</h4>
-          <span
-            className="block text-sm text-gray-500 tile-subtitle"
-            style={{
-              fontFamily: "sans-serif",
-              fontSize: "0.75rem",
-            }}
-          >
-            {item.subtitle}
-          </span>
+          {item.subtitle && (
+            <span
+              className="block text-sm text-gray-500 tile-subtitle"
+              style={{
+                fontFamily: "sans-serif",
+                fontSize: "0.75rem",
+              }}
+            >
+              {item.subtitle}
+            </span>
+          )}
         </div>
       </div>
 
@@ -374,8 +362,6 @@ const ServiceTile = ({ item, onClick }) => {
 
 const HomeScreen = () => {
   const navigate = useNavigate();
-  const location = useLocation();
-  const showDepartments = location.pathname.toLowerCase() === "/departments";
   // const [menuOpen, setMenuOpen] = useState(false);
   const [showDropdown, setShowDropdown] = useState(false);
   const dropdownRef = useRef(null);
@@ -514,8 +500,6 @@ const HomeScreen = () => {
   }, []);
 
   useEffect(() => {
-    if (showDepartments) return;
-
     // Push an initial state to the history stack
     window.history.pushState(null, null, window.location.href);
 
@@ -529,112 +513,92 @@ const HomeScreen = () => {
     return () => {
       window.removeEventListener("popstate", handlePopState);
     };
-  }, [showDepartments]);
+}, []);
 
-  return (
-    <div className="min-h-screen bg-[#eef4ff]">
-      <header className="bg-gradient-to-br from-[#0F3FAE] to-[#3D71F5] rounded-b-[30px] text-white shadow-[0_12px_30px_rgba(0,0,0,0.12)] header-section">
-        <div className="flex items-center justify-between">
-          <div>
-            <small
-              className="text-white/50"
-              style={{
-                fontFamily: "sans-serif",
-                fontSize: "0.9rem",
-              }}
-            >
-              Welcome
-            </small>
+return (
+  <div className="min-h-screen bg-[#eef4ff]">
+    <header className="bg-gradient-to-br from-[#0F3FAE] to-[#3D71F5] rounded-b-[30px] text-white shadow-[0_12px_30px_rgba(0,0,0,0.12)] header-section">
+      <div className="flex items-center justify-between">
+        <div>
+          <small
+            className="text-white/50"
+            style={{
+              fontFamily: "sans-serif",
+              fontSize: "0.9rem",
+            }}
+          >
+            Welcome
+          </small>
 
-            <h2
-              className="font-bold mt-1 md:mt-2"
-              style={{
-                fontFamily: "sans-serif",
-              }}
-            >
-              Management App
-            </h2>
-          </div>
-
-          <div className="flex items-center gap-[10px]">
-            {showDepartments && (
-              <CustomButton
-                variant="icon-glass"
-                onClick={() => navigate("/home")}
-                title="Go back"
-              >
-                <BsArrowLeft color="blue" size={20} />
-              </CustomButton>
-            )}
-            <HeaderUserButton logOut={logout} />
-          </div>
+          <h2
+            className="font-bold mt-1 md:mt-2"
+            style={{
+              fontFamily: "sans-serif",
+            }}
+          >
+            Management App
+          </h2>
         </div>
-      </header>
-      <div className="mx-auto card-div">
-        <section className="mx-auto mt-[-25px] rounded-[20px] bg-white shadow-lg card-section">
-          <h5
-            className="mb-1"
-            style={{
-              fontFamily: "sans-serif",
-              fontWeight: 600,
-              fontSize: "1.2rem",
-            }}
-          >
-            {showDepartments ? "Choose Department" : "Choose Option"}
-          </h5>
 
-          <p
-            className="text-sm text-gray-500"
-            style={{
-              fontFamily: "sans-serif",
-              marginBottom: "1.2rem",
-            }}
-          >
-            {showDepartments
-              ? "Select any service to continue"
-              : "Select any option to continue"}
-          </p>
-
-          <div className="space-y-3.5 ">
-            {!showDepartments ? (
-              homeTiles.map((tile) => (
-                <ServiceTile
-                  key={tile.name}
-                  item={
-                    tile.isDashboardTile
-                      ? { ...tile, href: dashboardUrl }
-                      : tile
-                  }
-                  onClick={
-                    tile.isDepartmentTile
-                      ? () => navigate("/departments")
-                      : (e) => {
-                        e.preventDefault();
-                        onTap(dashboardUrl);
-                      }
-                  }
-                />
-              ))
-            ) : ulbCodeLoading ? (
-              <div className="flex justify-center py-8">
-                <div
-                  className="w-8 h-8 rounded-full border-4 border-[#e5edff] border-t-[#2155CD] animate-spin"
-                  aria-label="Loading departments"
-                />
-              </div>
-            ) : (
-              visibleDepartments.map((dept) => (
-                <ServiceTile
-                  key={dept.name}
-                  item={dept}
-                  onClick={() => onTap(dept.route)}
-                />
-              ))
-            )}
-          </div>
-        </section>
+        <div className="flex items-center gap-[10px]">
+          <HeaderUserButton logOut={logout} />
+        </div>
       </div>
+    </header>
+    <div className="mx-auto card-div">
+      <section className="mx-auto mt-[-25px] rounded-[20px] bg-white shadow-lg card-section">
+        <h5
+          className="mb-1"
+          style={{
+            fontFamily: "sans-serif",
+            fontWeight: 600,
+            fontSize: "1.2rem",
+          }}
+        >
+          Choose Department
+        </h5>
+
+        <p
+          className="text-sm text-gray-500"
+          style={{
+            fontFamily: "sans-serif",
+            marginBottom: "1.2rem",
+          }}
+        >
+          Select any service to continue
+        </p>
+
+        <div className="space-y-3.5 ">
+            {
+              ulbCodeLoading?(
+              <div className = "flex justify-center py-8" >
+                  <div
+                    className="w-8 h-8 rounded-full border-4 border-[#e5edff] border-t-[#2155CD] animate-spin"
+                    aria-label="Loading departments"
+                  />
+              </div>
+        ) : (
+        <>
+          <ServiceTile
+            item={{ ...dashboardTile, href: dashboardUrl }}
+            onClick={(e) => {
+              e.preventDefault();
+              onTap(dashboardUrl);
+            }}
+          />
+          {visibleDepartments.map((dept) => (
+            <ServiceTile
+              key={dept.name}
+              item={dept}
+              onClick={() => onTap(dept.route)}
+            />
+          ))}
+        </>
+            )}
     </div>
+  </section>
+      </div >
+    </div >
   );
 };
 

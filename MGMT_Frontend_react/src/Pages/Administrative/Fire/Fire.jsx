@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { PageHeader } from "../../../Components/NewLayout";
-import { FaRupeeSign , FaListAlt } from "react-icons/fa";
+import { FaRupeeSign, FaListAlt } from "react-icons/fa";
 import DashboardCard from "../../../Components/NewDashboardCard";
 
 const tilesData = [
@@ -25,7 +25,7 @@ export default function Fire() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const handleGoBack = () => {
-    navigate("/departments");
+    navigate("/home");
   };
 
   const filteredTiles = tilesData.filter((t) =>

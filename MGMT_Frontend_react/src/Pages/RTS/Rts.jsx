@@ -41,7 +41,7 @@ export default function Rts() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const handleGoBack = () => {
-    navigate("/departments");
+    navigate("/home");
   };
 
   const filteredTiles = tilesData.filter((t) =>

@@ -142,7 +142,7 @@ function App() {
         <Route path="/*" element={<ProtectedRoute>
           <Routes>
             <Route path="/home" element={<HomeScreen />} />
-            <Route path="/departments" element={<HomeScreen />} />
+            <Route path="/departments" element={<Navigate to="/home" replace />} />
             <Route path="/CADDashboard" element={<CADDashboard />} />
             <Route path="/Administrative" element={<Administrative />} />
             <Route path="/CfcDashBoard" element={<CFCDashboard />} />

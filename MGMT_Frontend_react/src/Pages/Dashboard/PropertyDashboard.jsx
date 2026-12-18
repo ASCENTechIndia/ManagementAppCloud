@@ -195,7 +195,7 @@ export default function PropertyDashboard() {
     },
   ];
   const handleGoBack = () => {
-    navigate("/departments");
+    navigate("/home");
   };
 
   const filteredTiles = tilesData.filter((t) =>

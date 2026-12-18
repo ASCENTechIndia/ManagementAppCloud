@@ -58,7 +58,7 @@ const CrmDashBoardOut = () => {
   const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
   const { translate } = useLanguage();
   const navigate = useNavigate();
-    const { setLoading } = useLoader();
+  const { setLoading } = useLoader();
   const { user } = useAuth();
   const ulbId = user?.data?.OrgId;
   const [q, setQ] = useState("");
@@ -118,7 +118,7 @@ const CrmDashBoardOut = () => {
 
   const fetchAllData = useCallback(async () => {
     try {
-        setLoading(true);
+      setLoading(true);
       const { startDate, endDate } = getDatesForPeriod(period);
       if (!ulbId) {
         return;
@@ -241,9 +241,9 @@ const CrmDashBoardOut = () => {
 
   // Effect now depends on memoized fetchAllData
   useEffect(() => {
-      console.log("useEffect triggered");
-  console.log("ulbId:", ulbId);
-  console.log("period:", period);
+    console.log("useEffect triggered");
+    console.log("ulbId:", ulbId);
+    console.log("period:", period);
     fetchAllData();
   }, [fetchAllData]);
 
@@ -296,7 +296,7 @@ const CrmDashBoardOut = () => {
   }, []);
 
   const handleGoBack = () => {
-    navigate("/departments");
+    navigate("/home");
   };
 
   return (

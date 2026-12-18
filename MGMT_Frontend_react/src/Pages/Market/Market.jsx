@@ -9,7 +9,7 @@ import {
 import DashboardCard from "../../Components/NewDashboardCard";
 
 const tilesData = [
-   {
+  {
     id: 3,
     title: "Market Summary",
     icon: FaListAlt,
@@ -30,14 +30,14 @@ const tilesData = [
     route: "TrackApplication",
     iconBg: "bg-gradient-to-br from-blue-500 to-cyan-400",
   },
- 
+
 ];
 
 export default function Market() {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const handleGoBack = () => {
-    navigate("/departments");
+    navigate("/home");
   };
 
   const filteredTiles = tilesData.filter((t) =>

@@ -19,7 +19,7 @@ export default function Asset() {
   const [query, setQuery] = useState("");
 
   const handleGoBack = () => {
-    navigate("/departments");
+    navigate("/home");
   };
 
   const openFeature = (route) => {
